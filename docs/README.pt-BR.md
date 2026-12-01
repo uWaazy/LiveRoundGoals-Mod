@@ -1,10 +1,10 @@
 <div align="center">
 
-# ⚽ LiveRoundGoals v1.4
+# ⚽ LiveRoundGoals v1.5
 
-**Notificações de Gol na Rodada estilo TV com Transição 3D, Temas Customizáveis & Resultados da Rodada em Tempo Real para eFootball PES 2021 (Sider)**
+**Notificações de Gol na Rodada estilo TV com 7 Presets Broadcast, Transição 3D da Bola, Temas Customizáveis & Resultados da Rodada em Tempo Real para eFootball PES 2021 (Sider)**
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.4-00e676?style=for-the-badge)](../../releases)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.5-00e676?style=for-the-badge)](https://github.com/uWaazy/LiveRoundGoals-Mod/releases)
 [![PES 2021](https://img.shields.io/badge/eFootball-PES%202021%20%2F%20FL-132544?style=for-the-badge)](#compatibilidade)
 [![Sider](https://img.shields.io/badge/Sider-LuaJIT%20%2B%20D3D11-f7c600?style=for-the-badge)](#instalação)
 [![Temas](https://img.shields.io/badge/Temas%20%26%20Fontes-Guia-ff9f1c?style=for-the-badge)](THEMES_GUIDE.md)
@@ -13,7 +13,7 @@
 
 <br/>
 
-<img src="Previews/preview_3d_transition.gif" alt="LiveRoundGoals v1.4 — Preview da Transição 3D da Bola" width="82%"/>
+<img src="../Previews/preview_3d_transition.gif" alt="LiveRoundGoals v1.5 — Preview da Transição 3D da Bola" width="82%"/>
 
 </div>
 
@@ -21,19 +21,18 @@
 
 ## ✨ Recursos
 
+- **📺 7 Presets Visuais de Transmissão Prontos (`F4` — Troca + Preview Instantâneo em 1 Tecla):**
+  - Alterne com uma única tecla (**`F4`**) entre o card padrão adaptativo e **7 visuais prontos inspirados em transmissões reais**: **Globo / SporTV Clean** *(sem fundo + Fade Suave)*, **ESPN / Libertadores**, **Premier League Flash**, **Globo / Premiere Pílula**, **Prime Video / CazéTV Glass**, **UEFA / TNT Sports Oficial** *(com Bola 3D Starball)* e **DAZN / Serie A Minimal** — cada um com seu próprio estilo procedural de **Bola 3D combinando**.
 - **⚽ Transição 3D Suave "Gol da Rodada" (GPU Shader 3D):**
-  - Animação 3D fluida de bola de futebol giratória (inspirada na clássica vinheta "Gol da Rodada" da TV aberta) que abre suavemente o card do placar em tempo real na GPU, sem travamentos.
-  - Personalizável em tempo real via **`End`** ou `theme.ini` (`Bola 3D Globo [Padrão]`, `Bola 3D Quique Elástico`, `Deslize TV`, `Zoom Suave`), com cores da bola, velocidade de giro e duração editáveis.
+  - Shader 3D em tempo real na GPU com **6 estilos procedurais de bola** que revela e recolhe o card sem travamentos.
+  - No tema padrão (`auto` / temas custom), alterne em tempo real via **`End`** (`Bola 3D Globo`, `Quique Elástico`, `Deslize TV`, `Zoom Suave`, `Fade Suave`).
 - **🎨 Temas, Fontes & Áudio Customizáveis pelo Usuário ([Ver Guia Completo](THEMES_GUIDE.md)):**
-  - Edite cores, opacidade, bordas, cantos arredondados, transição 3D, **qualquer fonte do Windows ou arquivo `.ttf`/`.otf`** em `modules\LiveRoundGoals\themes\<tema>\theme.ini`, e **troque o áudio/bipe da notificação de gol** por qualquer som `.wav` que quiser em `content\LiveRoundGoals\gol.wav` *(ou substituindo `modules\LiveRoundGoals\gol.wav`)*.
-  - Já inclui 3 temas prontos (`globo_classic`, `ucl_neon`, `minimal_dark`) alternáveis com **`Insert`** + suporte para enviar e compartilhar temas da comunidade no GitHub!
+  - Edite cores, opacidade, bordas, cantos arredondados, transição 3D, **qualquer fonte do Windows ou arquivo `.ttf`/`.otf`** no tema padrão em `modules\LiveRoundGoals\themes\<tema>\theme.ini`, e **troque o áudio/bipe da notificação de gol** por qualquer som `.wav` em `content\LiveRoundGoals\gol.wav` *(ou substituindo `modules\LiveRoundGoals\gol.wav`)*.
 - **🌟 Suporte Oficial à Master Liga & Rumo ao Estrelato (Become a Legend / BAL):**
   - Funciona oficialmente tanto na **Master Liga** quanto no **Rumo ao Estrelato (BAL)**, incluindo entrada vindo do banco no 2º tempo com avanço silencioso dos placares sem spam de cards antigos.
-- **📅 Filtro da Rodada Alternável (`Home`):**
+- **📅 Filtro da Rodada Alternável (`F5`):**
   - **Mesmo Dia e Horário (Padrão):** Exibe apenas os outros jogos que acontecem no mesmo dia e janela horária da sua partida.
-  - **Rodada Inteira:** Aperte **`Home`** (ou `[2]` no Sider) a qualquer momento para alternar e acompanhar todos os jogos da rodada completa.
-- **📺 Alertas de Gol estilo Transmissão de TV ("Gol na Rodada"):**
-  - Cards nativos em Direct3D 11 / Direct2D com temas dinâmicos para **25+ competições oficiais**, escudos reais, destaques `2 GOLS` / `HAT-TRICK!` / `GOLEADA`, classificação ao vivo (`▲` / `▼`), filtro de fase de grupos (`[6]`), multi-idioma (`PT-BR` / `EN` / `ES` com auto-detecção + `F6`) e som de gol sincronizado (`[4]` / `[5]`).
+  - **Rodada Inteira:** Aperte **`F5`** (ou `[2]` no Sider) a qualquer momento para alternar e acompanhar todos os jogos da rodada completa.
 - **🫥 Transparência Inteligente (Auto-Fade pela Bola):**
   - O placar fica transparente (`25%`) automaticamente apenas quando o jogador com a bola passa exatamente por cima do canto onde o card está aparecendo.
 - **📊 Painel de Resultados da Rodada (Pausa / Intervalo / Fim de Jogo):**
@@ -44,23 +43,26 @@
 
 ## 🖼️ Previews
 
+### 📊 Painel de Resultados da Rodada (`L3` / `R3`)
 <p align="center">
-  <img src="Previews/preview_01_champions_league.png" alt="UEFA Champions League (EN)" width="48%"/>
-  <img src="Previews/preview_02_europa_league.png" alt="UEFA Europa League (ES)" width="48%"/>
+  <img src="../Previews/preview_08_painel_resultados_rodada.png" alt="Painel de Resultados da Rodada (Grade 2 Colunas)" width="96%"/>
+</p>
+
+### 📺 Presets Visuais de Transmissão Prontos (Animados — Alternáveis com `F4`)
+<p align="center">
+  <img src="../Previews/preview_preset_sportv_clean.gif" alt="Globo / SporTV Clean (Sem Fundo + Fade Suave)" width="48%"/>
+  <img src="../Previews/preview_preset_espn_broadcast.gif" alt="ESPN / Libertadores (Bola 3D ESPN)" width="48%"/>
 </p>
 <p align="center">
-  <img src="Previews/preview_03_copa_do_mundo.png" alt="Copa do Mundo FIFA (PT-BR)" width="48%"/>
-  <img src="Previews/preview_04_paulistao.png" alt="Paulistão (PT-BR)" width="48%"/>
+  <img src="../Previews/preview_preset_pl_goal_flash.gif" alt="Premier League Flash (Bola 3D Flight)" width="48%"/>
+  <img src="../Previews/preview_preset_premiere_pill.gif" alt="Globo / Premiere Pílula (Bola 3D Premiere)" width="48%"/>
 </p>
 <p align="center">
-  <img src="Previews/preview_05_brasileirao_serie_a.png" alt="Brasileirão Série A (PT-BR)" width="48%"/>
-  <img src="Previews/preview_06_libertadores.png" alt="CONMEBOL Libertadores (ES)" width="48%"/>
+  <img src="../Previews/preview_preset_prime_glass.gif" alt="Prime Video / CazéTV Glass (Bola 3D Cyber)" width="48%"/>
+  <img src="../Previews/preview_preset_ucl_broadcast.gif" alt="UEFA / TNT Sports Oficial (Bola 3D UCL Starball)" width="48%"/>
 </p>
 <p align="center">
-  <img src="Previews/preview_07_premier_league.png" alt="Premier League (EN)" width="48%"/>
-</p>
-<p align="center">
-  <img src="Previews/preview_08_painel_resultados_rodada.png" alt="Painel de Resultados da Rodada (Grade 2 Colunas)" width="96%"/>
+  <img src="../Previews/preview_preset_dazn_minimal.gif" alt="DAZN / Serie A Minimal (Bola 3D DAZN)" width="48%"/>
 </p>
 
 ---
@@ -69,7 +71,7 @@
 
 > ⚠️ **Aviso de Compatibilidade de Patches:** Este mod foi **criado e desenvolvido em cima do BMPES**, e recebeu **algumas correções para o SP Football Life 2027 (FL27)** *(pode funcionar ou não dependendo da build/configuração)*. Sobre **outros patches**, não temos certeza nem garantia de que funcione corretamente.
 
-1. Baixe o arquivo **`LiveRoundGoals_v1.4.zip`** na aba [Releases](../../releases) (ou copie a pasta `modules` deste pacote).
+1. Baixe o arquivo **`LiveRoundGoals_v1.5.zip`** na aba [Releases](https://github.com/uWaazy/LiveRoundGoals-Mod/releases) (ou copie a pasta `modules` deste pacote).
 2. Extraia/copie a pasta **`modules`** para a pasta principal do seu PES 2021 / Sider (onde fica o `sider.ini`).
 3. Abra o **`sider.ini`** no Bloco de Notas e confirme que estas opções estão ativas:
    ```ini
@@ -91,18 +93,18 @@
 | :--- | :--- | :--- |
 | **`R3`** *(Clique Analógico Direito)* | **`]`** ou **`PageDown`** ou **`Numpad 9`** | Abrir Resultados da Rodada / Próxima Página |
 | **`L3`** *(Clique Analógico Esquerdo)* | **`[`** ou **`PageUp`** ou **`Numpad 7`** | Página Anterior / Voltar às Estatísticas |
-| **`Y` / Triângulo** ou **`SELECT`** | **`F10`** ou **`Numpad 0`** | Esconder / Mostrar Overlay |
+| **`Y` / Triângulo** ou **`SELECT`** | **`DEL`** ou **`Numpad 0`** | Esconder / Mostrar Overlay |
 | **`A` / `X`** | **`Backspace`** | Fechar Painel e Voltar às Estatísticas |
 
-### Atalhos Globais de Teclado *(funcionam a qualquer momento, sem abrir o Sider)*
+### Atalhos Globais de Teclado *(funcionam a qualquer momento, sem abrir o Sider e sem conflito com LiveStatsHub)*
 | Tecla | Ação |
 | :--- | :--- |
-| **`F6`** | Alternar Idioma (`PT-BR` / `EN` / `ES`) |
-| **`Insert`** | Alternar Tema Customizado (`auto` / temas da pasta `themes\`) |
-| **`Home`** | Alternar Filtro da Rodada *(Mesmo Dia e Horário [Padrão] / Rodada Inteira)* |
-| **`F9`** | Disparar Notificação 3D de Teste *(cooldown de 3s)* |
-| **`F10`** / **`SELECT + L3`** | Esconder / Mostrar Overlay na Partida ou nos Menus |
-| **`End`** | Alternar Animação de Transição *(Bola 3D Globo / Quique / Deslize / Zoom)* |
+| **`F4`** | Alternar Estilo / Preset Broadcast + **Preview Instantâneo** (`auto` / 7 presets TV / temas custom) |
+| **`F5`** | Alternar Filtro da Rodada *(Mesmo Dia e Horário [Padrão] / Rodada Inteira)* |
+| **`F3`** | Alternar Idioma (`PT-BR` / `EN` / `ES`) |
+| **`F9`** | Repetir Card de Teste do Preset Atual |
+| **`DEL`** / **`SELECT + L3`** | Esconder / Mostrar Overlay na Partida ou nos Menus |
+| **`End`** | Alternar Animação de Transição no Tema Padrão *(Bola 3D Globo / Quique / Deslize / Zoom / Fade)* |
 
 ### Painel do Sider (`Barra de Espaço`)
 | Tecla *(com painel do Sider aberto)* | Ação |
@@ -115,6 +117,7 @@
 | **`[8]` / `[9]`** | Diminuir / Aumentar Escala (`-5%` / `+5%`) |
 | **`[-]` / `[=]`** e **`PgUp` / `PgDn`** | Ajuste Fino de Posição X / Y |
 | **`[0]`** | Ligar / Desligar Auto-Fade pela Bola |
+| **`[B]`** / **`[T]`** | Personalizar Estilo da Bola 3D *(em qualquer overlay)* / Ligar-Desligar Sync Automático de Emissora TV *(opcional)* |
 | **`[U]`** | Instalar Atualização Automática do GitHub *(quando disponível — preserva `config.ini` e temas)* |
 | **`[BACKSPACE]`** | Restaurar Padrão |
 
@@ -133,7 +136,7 @@
 
 ## 📜 Licença e Termos de Uso
 
-**Copyright © 2026 uWaazy — Todos os Direitos Reservados.** Leia o arquivo completo em [LICENSE](LICENSE).
+**Copyright © 2026 uWaazy — Todos os Direitos Reservados.** Leia o arquivo completo em [LICENSE](../LICENSE).
 
 > 🆓 **MOD 100% GRATUITO:** O LiveRoundGoals é totalmente grátis. **Se você pagou para alguém por este mod, você foi enganado.**
 

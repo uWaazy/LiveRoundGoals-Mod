@@ -1,4 +1,4 @@
-local m = { version = "\049\046\052" }
+local m = { version = "\049\046\053" }
 local _x20 = "\091\076\105\118\101\082\111\117\110\100\071\111\097\108\115\093"
 local ffi = ffi
 local bit = bit
@@ -173,6 +173,13 @@ custom_theme = nil,
 anim_mode = 0,
 font_family = "",
 font_file = "",
+ball_style = -1,
+ball_pri_ov = 0,
+ball_sec_ov = 0,
+ball_acc_ov = 0,
+ball_spins_ov = 0,
+auto_broadcast = false,
+sb_map = {},
 is_multi_group = false,
 fade_alpha = 0.25,
 ball_in_corner = false,
@@ -261,6 +268,12 @@ local lang_code = (S.lang == 1) and "\101\110" or ((S.lang == 2) and "\101\115" 
 f:write(string.format("\108\097\110\103\061\037\115\010", lang_code))
 f:write(string.format("\116\104\101\109\101\061\037\115\010", S.theme_name or "\097\117\116\111"))
 f:write(string.format("\097\110\105\109\095\109\111\100\101\061\037\100\010", S.anim_mode or 0))
+f:write(string.format("\097\117\116\111\095\098\114\111\097\100\099\097\115\116\061\037\100\010", S.auto_broadcast and 1 or 0))
+f:write(string.format("\098\097\108\108\095\115\116\121\108\101\061\037\100\010", S.ball_style or -1))
+if S.ball_pri_ov and S.ball_pri_ov ~= 0 then f:write(string.format("\098\097\108\108\095\112\114\105\109\097\114\121\061\037\048\056\088\010", S.ball_pri_ov)) end
+if S.ball_sec_ov and S.ball_sec_ov ~= 0 then f:write(string.format("\098\097\108\108\095\115\101\099\111\110\100\097\114\121\061\037\048\056\088\010", S.ball_sec_ov)) end
+if S.ball_acc_ov and S.ball_acc_ov ~= 0 then f:write(string.format("\098\097\108\108\095\097\099\099\101\110\116\061\037\048\056\088\010", S.ball_acc_ov)) end
+if S.ball_spins_ov and S.ball_spins_ov > 0 then f:write(string.format("\098\097\108\108\095\115\112\105\110\115\061\037\046\050\102\010", S.ball_spins_ov)) end
 f:write(string.format("\114\111\117\110\100\095\115\099\111\112\101\061\037\100\010", S.round_scope or 0))
 f:write(string.format("\099\111\114\110\101\114\061\037\100\010", S.corner))
 f:write(string.format("\115\099\097\108\101\061\037\046\050\102\010", S.scale))
@@ -314,7 +327,29 @@ local vl = v:lower()
 if vl == "\098\097\108\108\051\100" or vl == "\103\108\111\098\111" or vl == "\048" then S.anim_mode = 0
 elseif vl == "\098\097\108\108\051\100\095\098\111\117\110\099\101" or vl == "\098\111\117\110\099\101" or vl == "\049" then S.anim_mode = 1
 elseif vl == "\115\108\105\100\101" or vl == "\050" then S.anim_mode = 2
-elseif vl == "\122\111\111\109" or vl == "\051" then S.anim_mode = 3 end
+elseif vl == "\122\111\111\109" or vl == "\051" then S.anim_mode = 3
+elseif vl == "\102\097\100\101" or vl == "\115\109\111\111\116\104\095\102\097\100\101" or vl == "\052" then S.anim_mode = 4 end
+elseif k == "\098\097\108\108\095\115\116\121\108\101" then
+local vl = v:lower()
+if vl == "\097\117\116\111" or vl == "\045\049" then S.ball_style = -1
+elseif vl == "\099\108\097\115\115\105\099" or vl == "\116\101\108\115\116\097\114" or vl == "\048" then S.ball_style = 0
+elseif vl == "\101\115\112\110" or vl == "\115\116\114\105\112\101\115" or vl == "\049" then S.ball_style = 1
+elseif vl == "\102\108\105\103\104\116" or vl == "\112\108" or vl == "\050" then S.ball_style = 2
+elseif vl == "\099\121\098\101\114" or vl == "\112\114\105\109\101" or vl == "\051" then S.ball_style = 3
+elseif vl == "\117\099\108" or vl == "\115\116\097\114\098\097\108\108" or vl == "\052" then S.ball_style = 4
+elseif vl == "\100\097\122\110" or vl == "\114\105\110\103\115" or vl == "\053" then S.ball_style = 5 end
+elseif k == "\098\097\108\108\095\112\114\105\109\097\114\121" then
+local hx = v:gsub("\094\035", ""):gsub("\094\048\091\120\088\093", "")
+if #hx == 6 then hx = "\070\070" .. hx end
+S.ball_pri_ov = tonumber(hx, 16) or 0
+elseif k == "\098\097\108\108\095\115\101\099\111\110\100\097\114\121" then
+local hx = v:gsub("\094\035", ""):gsub("\094\048\091\120\088\093", "")
+if #hx == 6 then hx = "\070\070" .. hx end
+S.ball_sec_ov = tonumber(hx, 16) or 0
+elseif k == "\098\097\108\108\095\097\099\099\101\110\116" then
+local hx = v:gsub("\094\035", ""):gsub("\094\048\091\120\088\093", "")
+if #hx == 6 then hx = "\070\070" .. hx end
+S.ball_acc_ov = tonumber(hx, 16) or 0
 else
 local num = tonumber(v)
 if num then
@@ -325,6 +360,8 @@ elseif k == "\111\102\102\095\121" then S.off_y = num
 elseif k == "\100\117\114\097\116\105\111\110" and num >= 3.0 and num <= 15.0 then S.duration = num
 elseif k == "\115\111\117\110\100\095\118\111\108\117\109\101" and num >= 0.0 and num <= 1.0 then S.sound_volume = num
 elseif k == "\097\117\116\111\095\102\097\100\101" then S.auto_fade = (num ~= 0)
+elseif k == "\097\117\116\111\095\098\114\111\097\100\099\097\115\116" then S.auto_broadcast = (num ~= 0)
+elseif k == "\098\097\108\108\095\115\112\105\110\115" and num >= 0.5 and num <= 6.0 then S.ball_spins_ov = num
 elseif k == "\103\114\111\117\112\095\102\105\108\116\101\114\095\109\111\100\101" and num >= 0 and num <= 2 then S.group_filter_mode = math.floor(num)
 elseif k == "\114\111\117\110\100\095\115\099\111\112\101" and (num == 0 or num == 1) then S.round_scope = math.floor(num)
 elseif k == "\100\101\098\117\103\095\108\111\103" then S.debug_log = (num ~= 0)
@@ -346,8 +383,30 @@ if v then return v end
 end
 return fallback
 end
+local BUILTIN_LAYOUT_PRESETS = {
+sportv_clean   = { layout_mode = 1, anim_mode = 4, anim_duration = 0.55 },
+espn_broadcast = { layout_mode = 2, anim_mode = 0, anim_duration = 0.78 },
+pl_goal_flash  = { layout_mode = 3, anim_mode = 0, anim_duration = 0.78 },
+premiere_pill  = { layout_mode = 4, anim_mode = 0, anim_duration = 0.78 },
+prime_glass    = { layout_mode = 5, anim_mode = 0, anim_duration = 0.78 },
+ucl_broadcast  = { layout_mode = 6, anim_mode = 0, anim_duration = 0.78 },
+dazn_minimal   = { layout_mode = 7, anim_mode = 0, anim_duration = 0.78 },
+}
+local BUILTIN_PRESET_ORDER = {
+"\097\117\116\111",
+"\115\112\111\114\116\118\095\099\108\101\097\110",
+"\101\115\112\110\095\098\114\111\097\100\099\097\115\116",
+"\112\108\095\103\111\097\108\095\102\108\097\115\104",
+"\112\114\101\109\105\101\114\101\095\112\105\108\108",
+"\112\114\105\109\101\095\103\108\097\115\115",
+"\117\099\108\095\098\114\111\097\100\099\097\115\116",
+"\100\097\122\110\095\109\105\110\105\109\097\108",
+}
 local function _x2f()
-S.theme_list = { "\097\117\116\111" }
+S.theme_list = {}
+for _, nm in ipairs(BUILTIN_PRESET_ORDER) do
+S.theme_list[#S.theme_list + 1] = nm
+end
 local themes_root = S.sider_dir .. "\109\111\100\117\108\101\115\092\076\105\118\101\082\111\117\110\100\071\111\097\108\115\092\116\104\101\109\101\115\092"
 local fd = ffi.new("\117\105\110\116\056\095\116\091\051\050\048\093")
 local h = ffi.C._x08(themes_root .. "\042", fd)
@@ -357,7 +416,8 @@ repeat
 local attr = fd[0] + fd[1] * 256 + fd[2] * 65536 + fd[3] * 16777216
 if bit.band(attr, 0x10) ~= 0 then
 local nm = ffi.string(fd + 44)
-if nm ~= "\046" and nm ~= "\046\046" then
+local nml = nm:lower()
+if nm ~= "\046" and nm ~= "\046\046" and nml ~= "\097\117\116\111" and not BUILTIN_LAYOUT_PRESETS[nml] then
 if _x21(themes_root .. nm .. "\092\116\104\101\109\101\046\105\110\105") then
 found[#found + 1] = nm
 end
@@ -375,6 +435,20 @@ if not name or name == "" or name:lower() == "\097\117\116\111" then
 S.custom_theme = nil
 return nil
 end
+local bpreset = BUILTIN_LAYOUT_PRESETS[name:lower()]
+if bpreset then
+S.custom_theme = {
+id = name:lower(),
+bg_top = nil, bg_bot = nil, hdr = nil, accent = nil, hi = nil,
+text_main = 0xFFFFFFFF, text_muted = 0xFFB8C4D8, border_color = 0xCCFFFFFF,
+corner_radius = 8.0, border_width = 1.6, opacity = 1.0,
+font_family = "\083\101\103\111\101\032\085\073", font_file = "",
+anim_mode = bpreset.anim_mode, anim_duration = bpreset.anim_duration,
+ball_primary = 0xFFF8FAFC, ball_secondary = 0xFF111827, ball_accent = 0, ball_spins = 2.2,
+layout_mode = bpreset.layout_mode,
+}
+return S.custom_theme
+end
 local dir = S.sider_dir .. "\109\111\100\117\108\101\115\092\076\105\118\101\082\111\117\110\100\071\111\097\108\115\092\116\104\101\109\101\115\092" .. name .. "\092"
 local ini_path = dir .. "\116\104\101\109\101\046\105\110\105"
 local f = io.open(ini_path, "\114")
@@ -390,6 +464,7 @@ corner_radius = 8.0, border_width = 1.6, opacity = 1.0,
 font_family = "", font_file = "",
 anim_mode = nil, anim_duration = 0.78,
 ball_primary = 0xFFF8FAFC, ball_secondary = 0xFF111827, ball_accent = 0, ball_spins = 2.2,
+layout_mode = 0,
 }
 for line in f:lines() do
 line = line:gsub("\094\239\187\191", ""):gsub("\013\036", "")
@@ -416,7 +491,8 @@ local vl = v:lower()
 if vl == "\098\097\108\108\051\100" or vl == "\103\108\111\098\111" or vl == "\048" then ct.anim_mode = 0
 elseif vl == "\098\097\108\108\051\100\095\098\111\117\110\099\101" or vl == "\098\111\117\110\099\101" or vl == "\049" then ct.anim_mode = 1
 elseif vl == "\115\108\105\100\101" or vl == "\050" then ct.anim_mode = 2
-elseif vl == "\122\111\111\109" or vl == "\051" then ct.anim_mode = 3 end
+elseif vl == "\122\111\111\109" or vl == "\051" then ct.anim_mode = 3
+elseif vl == "\102\097\100\101" or vl == "\115\109\111\111\116\104\095\102\097\100\101" or vl == "\052" then ct.anim_mode = 4 end
 elseif k == "\100\117\114\097\116\105\111\110" or k == "\097\110\105\109\095\100\117\114\097\116\105\111\110" then ct.anim_duration = tonumber(v) or ct.anim_duration
 elseif k == "\098\097\108\108\095\112\114\105\109\097\114\121" then ct.ball_primary = _x2e(v, ct.ball_primary)
 elseif k == "\098\097\108\108\095\115\101\099\111\110\100\097\114\121" then ct.ball_secondary = _x2e(v, ct.ball_secondary)
@@ -584,10 +660,63 @@ if S.lang == 1 and th.title_en then return th.title_en end
 if S.lang == 2 and th.title_es then return th.title_es end
 return th.title or ""
 end
+local function load_scoreboard_broadcaster_map()
+S.sb_map = {}
+local cands = {
+S.sider_dir .. "\066\077\080\069\083\092\083\101\114\118\105\100\111\114\032\100\101\032\080\108\097\099\097\114\101\115\092\109\097\112\095\099\111\109\112\101\116\105\116\105\111\110\115\046\116\120\116",
+S.sider_dir .. "\099\111\110\116\101\110\116\092\115\099\111\114\101\098\111\097\114\100\045\115\101\114\118\101\114\092\109\097\112\095\099\111\109\112\101\116\105\116\105\111\110\115\046\116\120\116",
+S.sider_dir .. "\099\111\110\116\101\110\116\092\115\099\111\114\101\098\111\097\114\100\115\092\109\097\112\095\099\111\109\112\101\116\105\116\105\111\110\115\046\116\120\116",
+}
+for _, mp in ipairs(cands) do
+local f = io.open(mp, "\114")
+if f then
+for line in f:lines() do
+line = line:gsub("\013\036", ""):gsub("\035\046\042\036", "")
+local tid_s, path_s = line:match("\094\037\115\042\040\037\100\043\041\037\115\042\044\037\115\042\040\046\045\041\037\115\042\036")
+if tid_s and path_s and path_s ~= "" then
+local tid = tonumber(tid_s)
+if tid and not S.sb_map[tid] then
+S.sb_map[tid] = path_s:lower()
+end
+end
+end
+f:close()
+break
+end
+end
+end
+local function detect_broadcaster_preset(tid, rid, th)
+local sb = (tid and S.sb_map[tid]) or (rid and S.sb_map[rid]) or ""
+if sb ~= "" then
+if sb:find("\101\115\112\110", 1, true) or sb:find("\115\116\097\114\043", 1, true) or sb:find("\100\105\115\110\101\121", 1, true) then return "\101\115\112\110\095\098\114\111\097\100\099\097\115\116" end
+if sb:find("\100\097\122\110", 1, true) then return "\100\097\122\110\095\109\105\110\105\109\097\108" end
+if sb:find("\112\114\105\109\101", 1, true) or sb:find("\097\109\097\122\111\110", 1, true) or sb:find("\099\097\122\101", 1, true) then return "\112\114\105\109\101\095\103\108\097\115\115" end
+if sb:find("\112\114\101\109\105\101\114\101", 1, true) then return "\112\114\101\109\105\101\114\101\095\112\105\108\108" end
+if sb:find("\115\112\111\114\116\118", 1, true) or sb:find("\103\108\111\098\111", 1, true) or sb:find("\103\101\116\118", 1, true) then return "\115\112\111\114\116\118\095\099\108\101\097\110" end
+if sb:find("\112\114\101\109\105\101\114", 1, true) or sb:find("\101\112\108", 1, true) or sb:find("\115\107\121", 1, true) then return "\112\108\095\103\111\097\108\095\102\108\097\115\104" end
+if sb:find("\099\104\097\109\112\105\111\110\115", 1, true) or sb:find("\117\099\108", 1, true) or sb:find("\116\110\116", 1, true) then return "\117\099\108\095\098\114\111\097\100\099\097\115\116" end
+end
+if th == _x1e.cdb then return "\112\114\105\109\101\095\103\108\097\115\115" end
+if th == _x1e.lib or th == _x1e.suda or th == _x1e.recopa then return "\101\115\112\110\095\098\114\111\097\100\099\097\115\116" end
+if th == _x1e.epl or th == _x1e.facup or th == _x1e.efl then return "\112\108\095\103\111\097\108\095\102\108\097\115\104" end
+if th == _x1e.ucl or th == _x1e.uel or th == _x1e.uecl or th == _x1e.supercup then return "\117\099\108\095\098\114\111\097\100\099\097\115\116" end
+if th == _x1e.seriea or th == _x1e.serieb_it or th == _x1e.coppait then return "\100\097\122\110\095\109\105\110\105\109\097\108" end
+if th == _x1e.br_a or th == _x1e.br_b or th == _x1e.br_c or th == _x1e.br_d or th == _x1e.paulistao then return "\115\112\111\114\116\118\095\099\108\101\097\110" end
+return nil
+end
 local function _x36(th)
 S.current_theme = th
 if S.dll and S.dll_installed then
 local ct = S.custom_theme
+local eff_name = S.theme_name or "\097\117\116\111"
+local eff_layout = (ct and ct.layout_mode) or 0
+if S.auto_broadcast then
+local bp_name = detect_broadcaster_preset(S.current_tid, S.current_rid, th)
+if bp_name and BUILTIN_LAYOUT_PRESETS[bp_name] then
+eff_name = bp_name .. "\032\040\084\086\041"
+eff_layout = BUILTIN_LAYOUT_PRESETS[bp_name].layout_mode
+end
+end
 local bg_top = (ct and ct.bg_top) or th.bg_top
 local bg_bot = (ct and ct.bg_bot) or th.bg_bot
 local hdr    = (ct and ct.hdr)    or th.hdr
@@ -611,17 +740,24 @@ fam, ffile,
 (ct and ct.opacity) or 1.0
 )
 end
+local has_ball_col_ov = (S.ball_pri_ov and S.ball_pri_ov ~= 0) or (S.ball_sec_ov and S.ball_sec_ov ~= 0) or (S.ball_acc_ov and S.ball_acc_ov ~= 0) or (S.ball_spins_ov and S.ball_spins_ov > 0)
 if S.dll.set_anim then
 local am = (ct and ct.anim_mode ~= nil) and ct.anim_mode or (S.anim_mode or 0)
 local adur = (ct and ct.anim_duration) or 0.78
-local bpri = (ct and ct.ball_primary) or 0xFFF8FAFC
-local bsec = (ct and ct.ball_secondary) or 0xFF111827
-local bacc = (ct and ct.ball_accent and ct.ball_accent ~= 0) and ct.ball_accent or accent
-local bsp  = (ct and ct.ball_spins) or 2.2
+local bpri = (S.ball_pri_ov and S.ball_pri_ov ~= 0) and S.ball_pri_ov or ((ct and ct.ball_primary) or 0xFFF8FAFC)
+local bsec = (S.ball_sec_ov and S.ball_sec_ov ~= 0) and S.ball_sec_ov or ((ct and ct.ball_secondary) or 0xFF111827)
+local bacc = (S.ball_acc_ov and S.ball_acc_ov ~= 0) and S.ball_acc_ov or ((ct and ct.ball_accent and ct.ball_accent ~= 0) and ct.ball_accent or accent)
+local bsp  = (S.ball_spins_ov and S.ball_spins_ov > 0) and S.ball_spins_ov or ((ct and ct.ball_spins) or 2.2)
 S.dll.set_anim(am, adur, bpri, bsec, bacc, bsp)
 end
 if S.dll.set_status_meta then
-S.dll.set_status_meta(S.theme_name or "\097\117\116\111", S.round_scope or 0)
+S.dll.set_status_meta(eff_name, S.round_scope or 0)
+end
+if S.dll.set_card_layout then
+S.dll.set_card_layout(eff_layout)
+end
+if S.dll.set_ball_opts then
+S.dll.set_ball_opts(S.ball_style or -1, has_ball_col_ov and 1 or 0, S.auto_broadcast and 1 or 0)
 end
 end
 end
@@ -1252,18 +1388,19 @@ _x43(mode)
 end
 S.dll.set_round_menu_state(mode, S.phase_title, auto_open_tab or 0)
 end
-local function _x45(comp_name, h_id, a_id, h_score, a_score, side, scorer, minute, h_pos, a_pos, h_delta, a_delta)
+local function _x45(comp_name, h_id, a_id, h_score, a_score, side, scorer, minute, h_pos, a_pos, h_delta, a_delta, dur_override)
 if not S.dll or not S.dll_installed then return end
 local h_name = _x39(h_id)
 local a_name = _x39(a_id)
 local h_emb = _x32(h_id)
 local a_emb = _x32(a_id)
 local min_str = string.format("\037\100\039", minute)
+local dur = dur_override or S.duration
 if S.dll.push_goal_ex then
 S.dll.push_goal_ex(comp_name, h_name, a_name, scorer, min_str, h_emb, a_emb,
-h_score, a_score, side, h_pos or 0, a_pos or 0, h_delta or 0, a_delta or 0, S.duration)
+h_score, a_score, side, h_pos or 0, a_pos or 0, h_delta or 0, a_delta or 0, dur)
 else
-S.dll.push_goal(comp_name, h_name, a_name, scorer, min_str, h_emb, a_emb, h_score, a_score, side, S.duration)
+S.dll.push_goal(comp_name, h_name, a_name, scorer, min_str, h_emb, a_emb, h_score, a_score, side, dur)
 end
 end
 local function _x46(v)
@@ -1310,26 +1447,27 @@ return false
 end
 local cave = tonumber(ffi.cast("\117\105\110\116\112\116\114\095\116", memory.allocate_codecave(0x200)))
 local data = cave + 0x80
-memory.write(data, string.rep("\000", 0x90))
+memory.write(data, string.rep("\000", 0xD0))
+local load_eid_ins = (S.L and S.L.u32_eid) and "\139\019\144" or "\015\183\019"
 local code =
 "\080\081\082" ..
 "\072\184" .. _x48(data) ..
 "\139\008" ..
 "\133\201" ..
-"\116\039" ..
-"\015\183\019" ..
+"\116\038" ..
+load_eid_ins ..
 "\072\131\192\008" ..
-"\102\057\016" ..
+"\057\016" ..
 "\117\019" ..
-"\015\182\072\002" ..
+"\015\182\072\004" ..
 "\136\075\028" ..
-"\015\182\072\003" ..
+"\015\182\072\005" ..
 "\136\075\031" ..
-"\255\064\004" ..
+"\255\064\008" ..
 "\235\008" ..
-"\072\131\192\008" ..
+"\072\131\192\012" ..
 "\255\201" ..
-"\117\224" ..
+"\117\225" ..
 "\090\089\088" ..
 _x1b ..
 "\255\037\000\000\000\000" .. _x48(site + 15)
@@ -1356,7 +1494,7 @@ local n = math.min(#all_sync, 16)
 local entries = {}
 for i = 1, n do
 local sm = all_sync[i]
-entries[i] = _x46(sm.eid) .. string.char(sm.final_hs % 256, sm.final_as % 256) .. _x47(0)
+entries[i] = _x47(sm.eid) .. string.char(sm.final_hs % 256, sm.final_as % 256, 0, 0) .. _x47(0)
 end
 memory.write(S.sim_data, _x47(n) .. _x47(0) .. table.concat(entries))
 end
@@ -1399,26 +1537,11 @@ if ra < rb then parent[rb] = ra else parent[ra] = rb end
 end
 end
 local comp_events = {}
-for ei = 0, _x10 - 1 do
-local off = ei * _x0f + 1
-if _x24(all_ev, off) == ei then
-local pk = _x25(all_ev, off + 4)
-local rid = pk % 65536
+for _, ev in ipairs(all_ev) do
+local rid = ev.rid
 if rid == my_rid or (base_rid > 0 and (rid % 1024) == base_rid) then
-local h = _x2a(_x25(all_ev, off + 20))
-local a = _x2a(_x25(all_ev, off + 24))
-if h and a then
-uf_union(h, a)
-local jogada = (math.floor(pk / 1073741824) % 2) == 1
-local mes = all_ev:byte(off + 10)
-local dia = all_ev:byte(off + 11)
-local gh = all_ev:byte(off + 28)
-local ga = all_ev:byte(off + 31)
-comp_events[#comp_events + 1] = {
-rid = rid, h = h, a = a, jogada = jogada, mes = mes, dia = dia, gh = gh, ga = ga
-}
-end
-end
+uf_union(ev.h, ev.a)
+comp_events[#comp_events + 1] = ev
 end
 end
 for tid, _ in pairs(parent) do
@@ -1550,6 +1673,10 @@ if #filtered >= 16 then break end
 end
 end
 end
+for i = #filtered, 2, -1 do
+local j = math.random(1, i)
+filtered[i], filtered[j] = filtered[j], filtered[i]
+end
 S.is_league_table = true
 S.base_table = {}
 S.group_tables = {}
@@ -1629,26 +1756,38 @@ local my_eid, my_rid, my_mes, my_dia, my_modo, my_tod
 local fallback_eid, fallback_rid, fallback_mes, fallback_dia, fallback_modo, fallback_tod
 local candidates = {}
 local played_candidates = {}
-local all_ev = _x28(ev_base, _x10 * _x0f)
-if not all_ev then
-_x22("\091\083\067\065\078\093\032\069\082\082\079\058\032\078\097\111\032\102\111\105\032\112\111\115\115\105\118\101\108\032\108\101\114\032\097\032\116\097\098\101\108\097\032\101\118\101\110\116\115\032\101\109\032\048\120\037\120\032\045\062\032\102\097\108\108\098\097\099\107\032\097\109\105\115\116\111\115\111", ev_base)
-_x4e()
-return
-end
-for ei = 0, _x10 - 1 do
-local off = ei * _x0f + 1
-local id_chk = _x24(all_ev, off)
+local max_ev = (S.L and S.L.maxevents) or _x10
+local use_u32_eid = (S.L and S.L.u32_eid) or false
+local all_ev = {}
+local read_any = false
+local chunk_n = 4096
+local empty_chunks = 0
+local ei_off = 0
+while ei_off < max_ev do
+local take = math.min(chunk_n, max_ev - ei_off)
+local ch = _x28(ev_base + ei_off * _x0f, take * _x0f)
+if not ch then break end
+read_any = true
+local valid_in_chunk = 0
+for k = 0, take - 1 do
+local ei = ei_off + k
+local off = k * _x0f + 1
+local id_chk = use_u32_eid and _x25(ch, off) or _x24(ch, off)
 if id_chk == ei then
-local pk = _x25(all_ev, off + 4)
+valid_in_chunk = valid_in_chunk + 1
+local pk = _x25(ch, off + 4)
 local rid = pk % 65536
 local jogada = (math.floor(pk / 1073741824) % 2) == 1
 local modo = math.floor(pk / 268435456) % 4
-local mes = all_ev:byte(off + 10)
-local dia = all_ev:byte(off + 11)
-local tod = all_ev:byte(off + 16)
-local h = _x2a(_x25(all_ev, off + 20))
-local a = _x2a(_x25(all_ev, off + 24))
+local mes = ch:byte(off + 10)
+local dia = ch:byte(off + 11)
+local tod = ch:byte(off + 16)
+local h = _x2a(_x25(ch, off + 20))
+local a = _x2a(_x25(ch, off + 24))
 if h and a then
+local gh = ch:byte(off + 28) or 0
+local ga = ch:byte(off + 31) or 0
+all_ev[#all_ev + 1] = { rid = rid, h = h, a = a, jogada = jogada, mes = mes, dia = dia, gh = gh, ga = ga }
 if not jogada then
 if h == S.home_id and a == S.away_id then
 if cur_mes > 0 and mes == cur_mes and dia == cur_dia then
@@ -1661,8 +1800,6 @@ fallback_eid, fallback_rid, fallback_mes, fallback_dia, fallback_modo, fallback_
 end
 candidates[#candidates + 1] = { eid = ei, rid = rid, mes = mes, dia = dia, tod = tod, h = h, a = a, modo = modo }
 else
-local gh = all_ev:byte(off + 28) or 0
-local ga = all_ev:byte(off + 31) or 0
 if h == S.home_id and a == S.away_id and cur_mes > 0 and mes == cur_mes and dia == cur_dia and not my_rid then
 my_eid, my_rid, my_mes, my_dia, my_modo, my_tod = ei, rid, mes, dia, modo, tod
 end
@@ -1672,6 +1809,19 @@ end
 end
 end
 end
+end
+ei_off = ei_off + take
+if valid_in_chunk == 0 then
+empty_chunks = empty_chunks + 1
+if ei_off >= _x10 and empty_chunks >= 2 then break end
+else
+empty_chunks = 0
+end
+end
+if not read_any then
+_x22("\091\083\067\065\078\093\032\069\082\082\079\058\032\078\097\111\032\102\111\105\032\112\111\115\115\105\118\101\108\032\108\101\114\032\097\032\116\097\098\101\108\097\032\101\118\101\110\116\115\032\101\109\032\048\120\037\120\032\045\062\032\102\097\108\108\098\097\099\107\032\097\109\105\115\116\111\115\111", ev_base)
+_x4e()
+return
 end
 if not my_rid and fallback_rid then
 my_eid, my_rid, my_mes, my_dia, my_modo, my_tod = fallback_eid, fallback_rid, fallback_mes, fallback_dia, fallback_modo, fallback_tod
@@ -1867,6 +2017,8 @@ local set_style = fn("\095\108\114\103\095\049\056", "\118\111\105\100\032\040\0
 local set_anim = fn("\095\108\114\103\095\049\057", "\118\111\105\100\032\040\042\041\040\105\110\116\044\032\102\108\111\097\116\044\032\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\044\032\102\108\111\097\116\041")
 local set_status_meta = fn("\095\108\114\103\095\050\048", "\118\111\105\100\032\040\042\041\040\099\111\110\115\116\032\099\104\097\114\032\042\044\032\105\110\116\041")
 local trigger_update = fn("\095\108\114\103\095\050\049", "\105\110\116\032\040\042\041\040\118\111\105\100\041")
+local set_card_layout = fn("\095\108\114\103\095\050\050", "\118\111\105\100\032\040\042\041\040\105\110\116\041")
+local set_ball_opts = fn("\095\108\114\103\095\050\051", "\118\111\105\100\032\040\042\041\040\105\110\116\044\032\105\110\116\044\032\105\110\116\041")
 if not (install and set_theme and set_layout and push_goal and clear and get_overlay) then
 _x23("\069\120\112\111\114\116\115\032\097\117\115\101\110\116\101\115\032\101\109\032\076\105\118\101\082\111\117\110\100\071\111\097\108\115\046\100\108\108")
 return false
@@ -1879,7 +2031,8 @@ clear_round_matches = clear_round_matches, set_round_match = set_round_match,
 set_round_menu_state = set_round_menu_state, round_step_tab = round_step_tab,
 clear = clear, get_overlay = get_overlay, pop_sound = pop_sound, set_lang = set_lang,
 detect_lang = detect_lang, set_style = set_style, set_anim = set_anim,
-set_status_meta = set_status_meta, trigger_update = trigger_update, dir = dir,
+set_status_meta = set_status_meta, trigger_update = trigger_update,
+set_card_layout = set_card_layout, set_ball_opts = set_ball_opts, dir = dir,
 }
 if S.lang_auto and detect_lang then
 local det = detect_lang(S.sider_dir)
@@ -2087,7 +2240,7 @@ end
 _x2c()
 end
 local function _x55()
-S.anim_mode = ((S.anim_mode or 0) + 1) % 4
+S.anim_mode = ((S.anim_mode or 0) + 1) % 5
 if S.custom_theme then S.custom_theme.anim_mode = S.anim_mode end
 _x36(S.current_theme)
 _x2c()
@@ -2095,6 +2248,14 @@ end
 function m.key_down(ctx, vkey)
 if vkey == 0x55 then
 if S.dll and S.dll.trigger_update then S.dll.trigger_update() end
+elseif vkey == 0x42 then
+S.ball_style = ((S.ball_style or -1) + 2) % 7 - 1
+_x36(S.current_theme)
+_x2c()
+elseif vkey == 0x54 then
+S.auto_broadcast = not S.auto_broadcast
+_x36(S.current_theme)
+_x2c()
 elseif vkey == 0x31 then
 _x53()
 elseif vkey == 0x32 then
@@ -2196,11 +2357,11 @@ end
 local function _x58()
 if not S.sim_hooked or not S.sim_data or #S.sim_matches == 0 then return end
 local n = math.min(#S.sim_matches, 16)
-local raw = _x28(S.sim_data + 8, n * 8)
+local raw = _x28(S.sim_data + 8, n * 12)
 if not raw then return end
 for i = 1, n do
-local off = (i - 1) * 8 + 1
-local synced = _x25(raw, off + 4)
+local off = (i - 1) * 12 + 1
+local synced = _x25(raw, off + 8)
 if synced > 0 and not S.sync_logged[i] then
 S.sync_logged[i] = true
 local sm = S.sim_matches[i]
@@ -2248,8 +2409,8 @@ if S.menu_mode > 0 and _x59(ctx) then
 S.saved_parent_menu = 0
 _x44(0, "", 0)
 end
-local f6 = (bit.band(ffi.C._x06(0x75), 0x8000) ~= 0)
-if f6 and not S.f6_was_down and S.dll_installed then
+local f3 = (bit.band(ffi.C._x06(0x72), 0x8000) ~= 0)
+if f3 and not S.f6_was_down and S.dll_installed then
 S.lang = (S.lang + 1) % 3
 S.lang_auto = false
 if S.dll and S.dll.set_lang then S.dll.set_lang(S.lang) end
@@ -2260,26 +2421,45 @@ _x44(S.menu_mode, _x56(S.menu_mode, cur_min), 0)
 end
 _x2c()
 end
-S.f6_was_down = f6
-local ins_k = (bit.band(ffi.C._x06(0x2D), 0x8000) ~= 0)
-if ins_k and not S.f7_was_down and S.dll_installed then
+S.f6_was_down = f3
+local f4_k = (bit.band(ffi.C._x06(0x73), 0x8000) ~= 0)
+local now_clk = os.clock()
+if f4_k and not S.f7_was_down and S.dll_installed and (now_clk - S.last_f9_clock) >= 0.35 then
+S.last_f9_clock = now_clk
 _x53()
+if not S.in_match then
+if S.dll and S.dll.clear then S.dll.clear() end
+local h_id = S.home_id > 0 and S.home_id or (ctx.home_team or 1255)
+local a_id = S.away_id > 0 and S.away_id or (ctx.away_team or 1254)
+local sc = _x3d(h_id)
+local hp, ap, hd, ad = 3, 7, 2, -1
+if #S.sim_matches > 0 then
+local sm = S.sim_matches[1]
+h_id, a_id = sm.h, sm.a
+sc = _x3d(h_id)
+hp, ap, hd, ad = _x42(h_id, a_id, S.last_user_hs, S.last_user_as, false)
 end
-S.f7_was_down = ins_k
-local home_k = (bit.band(ffi.C._x06(0x24), 0x8000) ~= 0)
-if home_k and not S.f8_was_down and S.dll_installed then
+_x45(_x35(S.current_theme), h_id, a_id, 2, 1, 0, sc,
+math.max(12, S.last_minute > 0 and S.last_minute or 64), hp, ap, hd, ad, 4.8)
+end
+end
+S.f7_was_down = f4_k
+local f5_k = (bit.band(ffi.C._x06(0x74), 0x8000) ~= 0)
+if f5_k and not S.f8_was_down and S.dll_installed then
 _x54()
 end
-S.f8_was_down = home_k
+S.f8_was_down = f5_k
 local end_k = (bit.band(ffi.C._x06(0x23), 0x8000) ~= 0)
 if end_k and not S.f11_was_down and S.dll_installed then
 _x55()
 end
 S.f11_was_down = end_k
 local f9 = (bit.band(ffi.C._x06(0x78), 0x8000) ~= 0)
-local now_clk = os.clock()
-if f9 and not S.f9_was_down and S.dll_installed and (now_clk - S.last_f9_clock) >= 3.0 then
+if f9 and not S.f9_was_down and S.dll_installed and (now_clk - S.last_f9_clock) >= 0.8 then
 S.last_f9_clock = now_clk
+if not S.in_match and S.dll and S.dll.clear then
+S.dll.clear()
+end
 local h_id = S.home_id > 0 and S.home_id or (ctx.home_team or 1255)
 local a_id = S.away_id > 0 and S.away_id or (ctx.away_team or 1254)
 local sc = _x3d(h_id)
@@ -2293,7 +2473,7 @@ end
 _x22("\091\084\069\083\084\095\070\057\093\032\068\105\115\112\097\114\097\110\100\111\032\099\097\114\100\032\100\101\032\116\101\115\116\101\058\032\037\115\032\040\037\100\194\186\044\032\037\043\100\041\032\120\032\037\115\032\040\037\100\194\186\044\032\037\043\100\041\032\124\032\097\117\116\111\114\058\032\037\115",
 _x39(h_id), hp, hd, _x39(a_id), ap, ad, sc)
 _x45(_x35(S.current_theme), h_id, a_id, 2, 1, 0, sc,
-math.max(12, S.last_minute > 0 and S.last_minute or 64), hp, ap, hd, ad)
+math.max(12, S.last_minute > 0 and S.last_minute or 64), hp, ap, hd, ad, 4.8)
 end
 S.f9_was_down = f9
 if ctx.home_team and ctx.home_team > 0 and S.home_id == 0 then
@@ -2377,6 +2557,7 @@ S.last_user_as = 0
 S.menu_mode = 0
 S.saved_parent_menu = 0
 S.ball_in_corner = false
+S.sim_matches = {}
 if S.dll and S.dll_installed then
 S.dll.clear()
 if S.dll.set_occlusion then S.dll.set_occlusion(1.0) end
@@ -2390,12 +2571,13 @@ _x2d()
 if S.debug_log then
 local lf = io.open(S.debug_log_path, "\119")
 if lf then
-lf:write(string.format("\061\061\061\032\076\105\118\101\082\111\117\110\100\071\111\097\108\115\032\118\049\046\052\032\076\105\118\101\032\068\101\098\117\103\032\105\110\105\099\105\097\100\111\032\101\109\032\037\115\032\061\061\061\010", os.date("\037\089\045\037\109\045\037\100\032\037\072\058\037\077\058\037\083")))
+lf:write(string.format("\061\061\061\032\076\105\118\101\082\111\117\110\100\071\111\097\108\115\032\118\049\046\053\032\076\105\118\101\032\068\101\098\117\103\032\105\110\105\099\105\097\100\111\032\101\109\032\037\115\032\061\061\061\010", os.date("\037\089\045\037\109\045\037\100\032\037\072\058\037\077\058\037\083")))
 lf:close()
 end
 end
 _x2f()
 _x30(S.theme_name)
+load_scoreboard_broadcaster_map()
 _x31()
 S.base = tonumber(ffi.cast("\117\105\110\116\112\116\114\095\116", ffi.C._x01(nil)))
 for _, b in ipairs(_x0c) do
@@ -2407,11 +2589,45 @@ end
 if not S.build then
 _x23("\066\117\105\108\100\032\100\111\032\069\088\069\032\110\097\111\032\114\101\099\111\110\104\101\099\105\100\111\032\040\101\115\112\101\114\097\100\111\032\083\116\101\097\109\032\049\046\048\055\046\048\050\032\111\117\032\067\080\089\032\049\046\049\046\048\041")
 else
-local probe1 = _x28(0x140aede84, 4)
-local probe2 = _x28(0x140aed7b4, 4)
-local is_cap = (probe1 and _x25(probe1, 1) == 0x19115e4) or (probe2 and _x25(probe2, 1) == 0x19115e4)
-S.L = is_cap and _x0d.cap or _x0d.normal
-_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\037\115\041", S.build.nome, is_cap and "\099\097\112" or "\110\111\114\109\097\108")
+local function read_u32_va(va)
+local b = _x28(va, 4)
+return b and _x25(b, 1) or nil
+end
+local d1 = read_u32_va(0x140aede84)
+local d2 = read_u32_va(0x140aed7b4)
+local is_cap = (d1 == 0x19115e4) or (d2 == 0x19115e4)
+if is_cap then
+S.L = _x0d.cap
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\099\097\112\041", S.build.nome)
+elseif S.build.nome == "\067\080\089" and d2 and d2 > 0x1642a1c and d2 < 0x20000000 then
+local c_cnt = read_u32_va(0x140a9b362)
+local c_reg = read_u32_va(0x140a9b385)
+local c_rnd = read_u32_va(0x140caf67b)
+local c_ev  = read_u32_va(0x140b0bede)
+local c_tm  = read_u32_va(0x1408e17d0)
+local c_ntm = read_u32_va(0x140adefde)
+local c_mr  = read_u32_va(0x140add209)
+local c_mev = read_u32_va(0x140b0bec7)
+local u32_b = _x28(0x141332e53, 2)
+local is_u32_eid = (u32_b == "\139\011")
+if c_cnt and c_reg and c_rnd and c_ev and c_tm and c_ntm and c_ev > 0xe9ff08 and c_ev < 0x20000000 then
+local mregs = (c_mr and c_mr >= 300 and c_mr <= 4000) and c_mr or 2000
+local mev = (c_mev and c_mev >= 13000 and c_mev <= 200000) and c_mev or 131000
+S.L = {
+date = d2, count = c_cnt, regs = c_reg, rounds = c_rnd, events = c_ev,
+teams = c_tm, nteams = c_ntm, maxregs = mregs, maxteams = 8000,
+maxevents = mev, u32_eid = is_u32_eid
+}
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\102\108\050\054\099\097\112\115\032\100\105\110\097\109\105\099\111\058\032\100\097\116\101\061\048\120\037\120\032\101\118\061\048\120\037\120\032\114\101\103\115\061\037\100\032\109\097\120\101\118\061\037\100\032\117\051\050\061\037\115\041",
+S.build.nome, d2, c_ev, mregs, mev, tostring(is_u32_eid))
+else
+S.L = _x0d.normal
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\110\111\114\109\097\108\041", S.build.nome)
+end
+else
+S.L = _x0d.normal
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\110\111\114\109\097\108\041", S.build.nome)
+end
 end
 math.randomseed(os.time())
 _x37()
