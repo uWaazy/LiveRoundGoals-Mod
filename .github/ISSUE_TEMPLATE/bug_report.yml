@@ -1,42 +1,93 @@
-name: 🐛 Bug Report
-description: Report a bug, crash, visual issue, or competition/patch incompatibility in LiveRoundGoals.
+name: "Bug Report / Stutter / Crash"
+description: Report a bug, crash, micro-stutter, visual glitch, or sync issue in LiveRoundGoals.
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! Please fill in the details below so we can reproduce and fix the issue quickly.
+        Thanks for reporting! Fill in the details below so we can diagnose and fix the issue accurately without back-and-forth.
+        *You can write in English, Portuguese (PT-BR), or Spanish (ES).*
+  - type: dropdown
+    id: mod_version
+    attributes:
+      label: LiveRoundGoals Version
+      options:
+        - v1.5 (Latest)
+        - v1.4
+        - v1.3
+        - Older / Custom build
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type
+      options:
+        - Crash / Freeze
+        - Micro-stutter / FPS Drop on Goal Notification
+        - Repeated / Wrong Matches (Sync / Standings)
+        - Visual / Overlay / TV Preset / 3D Ball
+        - Audio / Custom Goal Sound
+        - Controls / Hotkey Conflict
+        - Auto-Updater
+        - Other
+    validations:
+      required: true
   - type: dropdown
     id: game_version
     attributes:
       label: Game / Executable Version
       options:
         - eFootball PES 2021 (Steam v1.07.02)
-        - eFootball PES 2021 (CPY v1.1.0)
-        - SP Football Life (2024 / 2025 / 2026 / 2027)
+        - eFootball PES 2021 (CPY v1.07.02 / v1.1.0)
+        - SP Football Life (FL_2025.exe / FL_2026.exe / FL_2027.exe)
+        - FL Mod Studio / fl26caps.lua (Expanded Teams/Competitions)
         - Other
     validations:
       required: true
   - type: input
     id: patch_name
     attributes:
-      label: Patch Installed
-      placeholder: "e.g., BMPES, SmokePatch, VirtuaRED, Dream Patch, Vanilla"
+      label: Patch & Sider Version
+      placeholder: "e.g., BMPES 16.4, FL26/FL27 Gigapack, SmokePatch, VirtuaRED, Vanilla + Sider 7.3.3"
     validations:
       required: true
   - type: input
     id: competition
     attributes:
-      label: Competition / Game Mode
-      placeholder: "e.g., Master League - Brasileirão, Libertadores, Champions League"
+      label: Game Mode & Competition
+      placeholder: "e.g., Master League / Become a Legend (BAL) - Brasileirao, Libertadores, UCL"
     validations:
       required: true
+  - type: dropdown
+    id: active_preset
+    attributes:
+      label: Active Theme / TV Preset
+      options:
+        - auto (Competition Themes)
+        - sportv_clean (Smooth Fade)
+        - espn_broadcast
+        - pl_goal_flash
+        - premiere_pill
+        - prime_glass
+        - ucl_broadcast
+        - dazn_minimal
+        - Custom Theme (themes/ folder)
+        - Auto TV Broadcaster Sync [T] enabled
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: GPU & Storage (Recommended for stutters / crashes)
+      description: Helps isolate 3D ball shader compilation vs disk/CPK emblem loading.
+      placeholder: "e.g., RTX 3060 / RX 580 / Intel UHD — Installed on SSD or HDD"
   - type: textarea
     id: description
     attributes:
       label: What happened?
-      description: Describe the bug clearly (overlay, Round Results panel, controller buttons, sync, etc.).
+      description: Describe the bug clearly. If it is a micro-stutter, mention whether switching to Smooth Fade (END key or SporTV Clean preset) stops it.
     validations:
       required: true
   - type: textarea
@@ -44,12 +95,21 @@ body:
     attributes:
       label: Steps to Reproduce
       placeholder: |
-        1. Start a match in...
-        2. Press Pause / wait for goal...
-        3. See error...
+        1. Enter Master League / BAL...
+        2. Start a match in...
+        3. When a goal alert triggers / pressing F4, F9, Pause...
   - type: textarea
     id: logs
     attributes:
-      label: Relevant Logs (`modules/LiveRoundGoals/live_debug.log`)
-      description: Paste the last lines of `live_debug.log` or attach screenshots if possible.
+      label: Logs (`sider.log` & `modules/LiveRoundGoals/live_debug.log`)
+      description: Paste the relevant lines below or drag and drop both `.log` files directly into this box (screenshots/clips also help a lot).
       render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick Verification
+      options:
+        - label: I confirmed `luajit.ext.enabled = 1` is set in `sider.ini`.
+          required: true
+        - label: I confirmed this happens on the latest release (or noted the exact version above).
+          required: false

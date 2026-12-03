@@ -1,5 +1,14 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 📦 Installation Guide & Controls
-    url: https://github.com/uWaazy/LiveRoundGoals-Mod#readme
-    about: Check installation steps, Sider settings, and controller shortcuts before opening an issue.
+  - name: Installation Guide & Controls (EN)
+    url: https://github.com/uWaazy/LiveRoundGoals-Mod/blob/main/docs/README.md
+    about: Check installation steps, Sider settings (luajit.ext.enabled = 1), and hotkeys before opening an issue.
+  - name: Guia de Instalacao e Controles (PT-BR)
+    url: https://github.com/uWaazy/LiveRoundGoals-Mod/blob/main/docs/README.pt-BR.md
+    about: Confira os passos de instalacao, configuracao do Sider e atalhos antes de abrir uma issue.
+  - name: Themes, Fonts & 3D Ball Guide
+    url: https://github.com/uWaazy/LiveRoundGoals-Mod/blob/main/docs/THEMES_GUIDE.md
+    about: Learn how to customize presets, 3D ball styles, fonts, transitions, and custom goal sounds.
+  - name: Latest Releases & Changelog
+    url: https://github.com/uWaazy/LiveRoundGoals-Mod/releases
+    about: Make sure you are running the latest version before reporting a bug.

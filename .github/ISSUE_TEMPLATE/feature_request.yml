@@ -1,5 +1,5 @@
-name: 💡 Feature Request / Suggestion
-description: Suggest a new competition theme, layout improvement, or feature for LiveRoundGoals.
+name: "Feature Request / Suggestion"
+description: Suggest a new TV broadcast preset, competition theme, 3D ball style, or feature for LiveRoundGoals.
 title: "[Suggestion]: "
 labels: ["enhancement"]
 body:
@@ -7,15 +7,20 @@ body:
     attributes:
       value: |
         Have an idea to make **LiveRoundGoals** even better? Share it below!
+        *You can write in English, Portuguese (PT-BR), or Spanish (ES).*
   - type: dropdown
     id: category
     attributes:
       label: Category
       options:
+        - New Built-in TV Broadcast Preset
         - New Competition Theme / Colors
+        - 3D Ball Style / Transition Effect
+        - Auto TV Broadcaster Sync
         - In-Game Goal Notification Overlay
         - Round Results Panel (Pause / Halftime / Fulltime)
-        - Master League Sync / Standings Logic
+        - Master League / Become a Legend (BAL) Sync
+        - Audio / Goal Sound
         - Other
     validations:
       required: true
@@ -26,3 +31,8 @@ body:
       placeholder: Explain what you would like to see added or improved and how it should behave in-game.
     validations:
       required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Visual Reference / Example (Optional)
+      description: Drag and drop a broadcast screenshot, mockup, or link to show the style you have in mind.

@@ -1,0 +1,104 @@
+name: "Submit Community Theme"
+description: Share your custom LiveRoundGoals theme (theme.ini + F9 preview) with the community.
+title: "[Theme]: "
+labels: ["theme"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your custom theme from `modules/LiveRoundGoals/themes/<theme_name>/theme.ini`!
+        See the [Themes Guide](https://github.com/uWaazy/LiveRoundGoals-Mod/blob/main/docs/THEMES_GUIDE.md) for all supported keys.
+  - type: input
+    id: theme_name
+    attributes:
+      label: Theme Name
+      placeholder: "e.g., TNT Sports Neon, Sky Sports UK, Globo Retro"
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / Credits
+      placeholder: "Your GitHub or Discord handle"
+    validations:
+      required: true
+  - type: dropdown
+    id: transition_mode
+    attributes:
+      label: Transition Mode
+      options:
+        - ball3d (3D Spin)
+        - ball3d_bounce (3D Bounce)
+        - slide (Classic TV Slide)
+        - zoom (Smooth Zoom)
+        - fade (Smooth Fade)
+    validations:
+      required: true
+  - type: dropdown
+    id: ball_style
+    attributes:
+      label: Recommended 3D Ball Style (Optional)
+      options:
+        - auto
+        - classic (Telstar)
+        - espn (Stripes)
+        - flight (Premier League)
+        - cyber (Prime)
+        - ucl (Starball)
+        - dazn (Rings)
+  - type: textarea
+    id: theme_ini
+    attributes:
+      label: "`theme.ini` Contents"
+      description: Paste your complete `theme.ini` below.
+      render: ini
+      value: |
+        [theme]
+        name=
+        author=
+        description=
+
+        [colors]
+        bg_top=F2081838
+        bg_bot=F6040D22
+        header_bg=FF0D2759
+        accent=FFF7C600
+        goal_hi=FF00E676
+        text_main=FFFFFFFF
+        text_muted=FFB8C4D8
+        border_color=FFF7C600
+
+        [style]
+        corner_radius=10
+        border_width=1.8
+        opacity=1.0
+
+        [font]
+        family=Segoe UI
+        file=
+
+        [transition]
+        mode=ball3d
+        duration=0.78
+        ball_primary=FFF8FAFC
+        ball_secondary=FF111827
+        ball_accent=FFF7C600
+        ball_spins=2.4
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: Preview Screenshot / GIF (Press `F9` in-game)
+      description: Drag and drop an in-game screenshot or short GIF of the card here.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license_check
+    attributes:
+      label: Checklist
+      options:
+        - label: Any custom font referenced is a built-in Windows font or an open-licensed font (e.g., Google Fonts / OFL).
+          required: true
+        - label: Tested in-game with LiveRoundGoals v1.4+.
+          required: true

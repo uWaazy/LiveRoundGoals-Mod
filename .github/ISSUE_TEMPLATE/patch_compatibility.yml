@@ -1,0 +1,45 @@
+name: "Patch / Executable Compatibility"
+description: Request or report compatibility for a specific patch, executable (FL26/FL27, FL Mod Studio, fl26caps), or competition pack.
+title: "[Compat]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for patch-specific compatibility issues (e.g., expanded team/competition slots, `fl26caps.lua`, missing team names in `teams.txt`, missing emblems, or Auto TV Broadcaster Sync mappings).
+        *You can write in English, Portuguese (PT-BR), or Spanish (ES).*
+  - type: input
+    id: exe_and_patch
+    attributes:
+      label: Executable & Patch Name
+      placeholder: "e.g., FL_2027.exe + FL Mod Studio Gigapack / BMPES 16.4 / Dream Patch"
+    validations:
+      required: true
+  - type: dropdown
+    id: compat_type
+    attributes:
+      label: Compatibility Area
+      options:
+        - Memory / Caps Offsets (FL26 / FL27 / fl26caps / custom exe)
+        - Repeated or Missing Matches in Round Results
+        - Missing / Wrong Team Names (teams.txt)
+        - Missing Club / Competition Emblems
+        - Auto TV Broadcaster Sync (Scoreboard mapping)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Explain what is missing, repeated, or mismatched, and list any memory/cap modules loaded in `sider.ini` (such as `fl26caps.lua` or custom competition scripts).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Required Logs (`sider.log` & `modules/LiveRoundGoals/live_debug.log`)
+      description: Drag and drop or paste both log files from a match where the issue occurred. Without `sider.log`, executable/caps offsets cannot be verified.
+      render: text
+    validations:
+      required: true
