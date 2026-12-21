@@ -1,0 +1,93 @@
+﻿Context,English,French
+Lua,FIFA WORLD CUP,COUPE DU MONDE DE LA FIFA
+Lua,FIFA CLUB WORLD CUP,COUPE DU MONDE DES CLUBS DE LA FIFA
+Lua,CHAMPIONSHIP,CHAMPIONNAT
+Lua,CONMEBOL SUDAMERICANA,CONMEBOL SUDAMERICANA
+Lua,Player #,"Joueur n° "
+Lua,LIVE ROUND MATCHES • %d',LA JOURNÉE EN DIRECT • %d'
+Lua,ROUND MATCHES • HALFTIME (45'),MATCHS DE LA JOURNÉE • MI-TEMPS (45')
+Lua,FINAL ROUND RESULTS • FULL TIME,RÉSULTATS DE LA JOURNÉE • FIN DES MATCHS
+Lua,YOUR MATCH • %d',VOTRE MATCH • %d'
+Lua,YOUR MATCH • FT,VOTRE MATCH • FIN
+Lua,YOUR MATCH • HT,VOTRE MATCH • MT
+Lua,%d' • ROUT,%d' • LARGE AVANCE
+Lua,%d' LIVE,%d' EN DIRECT
+Lua,FT • ROUT,FIN • LARGE VICTOIRE
+Lua,FULL TIME,TERMINÉ
+Lua,HALFTIME,MI-TEMPS
+Lua, (BRACE), (DOUBLÉ)
+Sider,Top-Left (Below Scoreboard),En haut à gauche (sous le score)
+Sider,Top-Right (Below TV Broadcast Logo),En haut à droite (sous le logo de la chaîne)
+Sider,Bottom-Right (Above Player Name),En bas à droite (au-dessus du nom du joueur)
+Sider,Bottom-Left (Above Player Name),En bas à gauche (au-dessus du nom du joueur)
+Sider,DISABLED,DÉSACTIVÉ
+Sider,"TRANSPARENT 25%% (Ball: %.0f%%, %.0f%%)","OPACITÉ 25%% (ballon : %.0f%%, %.0f%%)"
+Sider,"VISIBLE 100%% (Ball: %.0f%%, %.0f%%)","OPACITÉ 100%% (ballon : %.0f%%, %.0f%%)"
+Sider,ENABLED (Smart Ball Occlusion),ACTIVÉ (pour garder le ballon visible)
+Sider,MUTED (0%),MUET (0%)
+Sider,Group Stage (Standings ON),Phase de groupes (classement affiché)
+Sider,League Table (Standings ON),Championnat (classement affiché)
+Sider,Knockout / Exhibition,Élimination directe / Match d'exhibition
+Sider,MY GROUP ONLY ON OVERLAY (Default),"MON GROUPE UNIQUEMENT (alertes en match, par défaut)"
+Sider,MY GROUP ONLY (Overlay + Pause/Result Menu),"MON GROUPE UNIQUEMENT (alertes, pause et résultats)"
+Sider,FULL ROUND (All Groups),JOURNÉE COMPLÈTE (tous les groupes)
+Sider,SAME DAY & TIME (Default),MÊME JOUR ET MÊME HEURE (par défaut)
+Sider,FULL ROUND (All Round Matches),JOURNÉE COMPLÈTE (tous les matchs)
+Sider,3D Ball (Globo Classic),Ballon 3D (Globo classique)
+Sider,3D Ball (Elastic Bounce),Ballon 3D (rebond élastique)
+Sider,TV Slide,Glissement TV
+Sider,Smooth Zoom,Zoom progressif
+Sider,Smooth Fade,Fondu progressif
+Sider,ACTIVE,ACTIVE
+Sider,WAITING,EN ATTENTE
+Sider,  LIVE ROUND GOALS v1.6  -  TV BROADCAST SETTINGS PANEL (EN),  LIVE ROUND GOALS v1.6  -  RÉGLAGES DE L'HABILLAGE TV (FR)
+Sider,  STATUS   : DLL %s  |  Round Matches: %d  |  Mode: %s,  ÉTAT      : DLL %s  |  Matchs de la journée : %d  |  Mode : %s
+Sider,  CONTROLS : [L3 / [] Back  |  [R3 / ]] Next  |  [Y / DEL] Hide Panel,  COMMANDES : [L3 / [] Retour  |  [R3 / ]] Suivant  |  [Y / DEL] Masquer le panneau
+Sider,  [ CURRENT SETTINGS ],  [ RÉGLAGES ACTUELS ]
+Sider,   * Language / Idioma  :  ENGLISH (EN),   * Langue             :  FRANÇAIS (FR)
+Sider,   * Theme / Transition :  %s   |   %s,   * Thème / Transition :  %s   |   %s
+Sider,   * Round Match Filter :  %s,   * Filtre des matchs  :  %s
+Sider,   * Screen Position    :  [%d] %s,   * Position à l'écran :  [%d] %s
+Sider,"   * Fine Offset (X, Y) :  X = %+.0f px   |   Y = %+.0f px",   * Décalage fin (X/Y) :  X = %+.0f px   |   Y = %+.0f px
+Sider,   * Size / Duration    :  Scale %.0f%%    |   Display: %.1f sec,   * Taille / Durée     :  Échelle : %.0f%%   |   Affichage : %.1f s
+Sider,   * Goal Sound Volume  :  %s,   * Volume des alertes :  %s
+Sider,   * Auto-Fade (Ball)   :  %s,   * Fondu automatique  :  %s
+Sider,   * Group Stage Filter :  %s,   * Filtre des groupes :  %s
+Sider,  [ GLOBAL KEYBOARD SHORTCUTS (WORK ANYTIME WITHOUT CONTROLLER) ],"  [ RACCOURCIS CLAVIER (TOUJOURS ACTIFS, MÊME SANS MANETTE) ]"
+Sider,   [ / ] or PgUp/PgDn   :  Previous / Next Round Results Page (L3 / R3),   [ / ] ou PgUp/PgDn   :  Résultats de la journée • Page préc. / suiv. (L3 / R3)
+Sider,   [F3] Language        :  Switch PT-BR / EN / ES / FR,   [F3] Langue          :  PT-BR / EN / ES / FR
+Sider,   [F4] Style / Theme   :  Cycle Auto / 7 TV Presets / Custom Themes,   [F4] Style / Thème   :  Auto / 7 habillages TV / Thèmes personnalisés
+Sider,   [F5] Round Filter    :  Toggle Same Day & Time (Default) / Full Round,   [F5] Filtre          :  Même jour et même heure (par défaut) / Journée complète
+Sider,   [F9] Test Goal Card  :  Trigger instant live 3D test goal notification,   [F9] Test en 3D      :  Simuler une alerte de but
+Sider,   [DEL] Hide Overlay   :  Hide / Show overlay in match or menus,   [DEL] Affichage      :  Afficher ou masquer le panneau en match et dans les menus
+Sider,   [END] 3D Transition  :  Cycle 3D Ball Globo / Bounce / Slide / Zoom / Fade,   [END] Transition 3D  :  Ballon Globo / Rebond / Glissement / Zoom / Fondu
+Sider,  [ SIDER OVERLAY KEYS: [3] Lang | [4/5] Vol | [6] Group | [7] Corner | [8/9] Size | [-/=] X | [0] Fade | [BS] Reset ],  [ SIDER : [3] Langue | [4/5] Vol. | [6] Groupe | [7] Coin | [8/9] Taille | [-/=] X | [0] Fondu | [BS] Réinitialiser ]
+HUD,"Team ","Équipe "
+HUD, (HAT-TRICK!), (TRIPLÉ !)
+HUD,GOAL,BUT
+HUD,GOAL!,BUT !
+HUD,Goal,But
+HUD,GOAL ALERT,ALERTE BUT
+HUD,LIVE ROUND GOAL,BUT EN DIRECT
+HUD,ROUT,DÉMONSTRATION
+HUD,ROUND MATCHES,MATCHS DE LA JOURNÉE
+HUD,TEAM STATISTICS,STATISTIQUES DES ÉQUIPES
+HUD,VIEW ALL,TOUT VOIR
+HUD,[Y / DEL] HIDE,[Y / DEL] MASQUER
+HUD,STATISTICS,STATISTIQUES
+HUD,ROUND %d/%d,JOURNÉE %d/%d
+HUD,2-COLUMN GRID — MASTER LEAGUE & BECOME A LEGEND,GRILLE À 2 COLONNES — LIGUE DES MASTERS / VERS UNE LÉGENDE
+HUD,[L3/R3 or [/]] Switch   •   [Y / DEL] Hide,[L3/R3 ou [/]] Changer de page   •   [Y / DEL] Masquer
+HUD,Schedule unavailable,Calendrier indisponible
+HUD,3D Ball Style,Style du ballon 3D
+HUD,Auto TV Broadcaster Sync,Synchro auto avec la chaîne TV
+HUD,ON,OUI
+HUD,OFF,NON
+HUD,UPDATE AVAILABLE,MISE À JOUR DISPONIBLE
+HUD,DOWNLOADING UPDATE,TÉLÉCHARGEMENT DE LA MISE À JOUR
+HUD,INSTALLING,INSTALLATION EN COURS
+HUD,UPDATED TO,VERSION INSTALLÉE
+HUD,UPDATE ERROR,ÉCHEC DE LA MISE À JOUR
+HUD,Restart PES 2021 to apply.,Relancez PES 2021 pour appliquer la mise à jour.
+HUD,"Press [U] here to auto-update (safe, keeps config/themes)",[U] Mise à jour automatique (réglages et thèmes conservés)
+HUD,preserving config & themes,réglages et thèmes conservés

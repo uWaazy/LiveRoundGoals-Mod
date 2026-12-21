@@ -1,4 +1,4 @@
-local m = { version = "\049\046\053" }
+local m = { version = "\049\046\054" }
 local _x20 = "\091\076\105\118\101\082\111\117\110\100\071\111\097\108\115\093"
 local ffi = ffi
 local bit = bit
@@ -65,15 +65,15 @@ cverde    = { title = "\067\079\080\065\032\086\069\082\068\069",            bg_
 supercopa = { title = "\083\085\080\069\082\067\079\080\065\032\068\079\032\066\082\065\083\073\076",   bg_top = 0xF2141824, bg_bot = 0xF60A0C14, hdr = 0xFF1F2638, accent = 0xFFF7C600, hi = 0xFF00E676, gif = 0, logo_id = 127 },
 est       = { title = "\069\083\084\065\068\085\065\076",              bg_top = 0xF20D1624, bg_bot = 0xF6070C14, hdr = 0xFF16253B, accent = 0xFF00A8FF, hi = 0xFF00E676, gif = 1, logo_id = 0   },
 lib       = { title = "\067\079\078\077\069\066\079\076\032\076\073\066\069\082\084\065\068\079\082\069\083", bg_top = 0xF216130E, bg_bot = 0xF60A0906, hdr = 0xFF262015, accent = 0xFFD4AF37, hi = 0xFFFFD700, gif = 0, logo_id = 5   },
-suda      = { title = "\067\079\078\077\069\066\079\076\032\083\085\076\045\065\077\069\082\073\067\065\078\065", title_en = "\067\079\078\077\069\066\079\076\032\083\085\068\065\077\069\082\073\067\065\078\065", title_es = "\067\079\078\077\069\066\079\076\032\083\085\068\065\077\069\082\073\067\065\078\065", bg_top = 0xF20A1931, bg_bot = 0xF6060E1C, hdr = 0xFF112A52, accent = 0xFF00B4D8, hi = 0xFF38BDF8, gif = 1, logo_id = 8 },
+suda      = { title = "\067\079\078\077\069\066\079\076\032\083\085\076\045\065\077\069\082\073\067\065\078\065", title_fr = "\067\079\078\077\069\066\079\076\032\083\085\068\065\077\069\082\073\067\065\078\065", title_en = "\067\079\078\077\069\066\079\076\032\083\085\068\065\077\069\082\073\067\065\078\065", title_es = "\067\079\078\077\069\066\079\076\032\083\085\068\065\077\069\082\073\067\065\078\065", bg_top = 0xF20A1931, bg_bot = 0xF6060E1C, hdr = 0xFF112A52, accent = 0xFF00B4D8, hi = 0xFF38BDF8, gif = 1, logo_id = 8 },
 recopa    = { title = "\067\079\078\077\069\066\079\076\032\082\069\067\079\080\065",       bg_top = 0xF216130E, bg_bot = 0xF60A0906, hdr = 0xFF262015, accent = 0xFFD4AF37, hi = 0xFF00E676, gif = 0, logo_id = 7   },
 arg_lpf   = { title = "\076\073\071\065\032\080\082\079\070\069\083\073\079\078\065\076",      bg_top = 0xF20A1B2E, bg_bot = 0xF606101C, hdr = 0xFF102A49, accent = 0xFF38BDF8, hi = 0xFF00FF87, gif = 0, logo_id = 22  },
 arg_cup   = { title = "\067\079\080\065\032\065\082\071\069\078\084\073\078\065",        bg_top = 0xF20A1B2E, bg_bot = 0xF606101C, hdr = 0xFF102A49, accent = 0xFF38BDF8, hi = 0xFFFFD166, gif = 0, logo_id = 49  },
 ucl       = { title = "\067\072\065\077\080\073\079\078\083\032\076\069\065\071\085\069",      bg_top = 0xF2081026, bg_bot = 0xF6040814, hdr = 0xFF10204A, accent = 0xFF2563EB, hi = 0xFF38BDF8, gif = 1, logo_id = 2   },
 uel       = { title = "\069\085\082\079\080\065\032\076\069\065\071\085\069",         bg_top = 0xF2161210, bg_bot = 0xF60B0908, hdr = 0xFF261A14, accent = 0xFFFF6B00, hi = 0xFFFF9F1C, gif = 0, logo_id = 3   },
 usc       = { title = "\085\069\070\065\032\083\085\080\069\082\032\067\085\080",        bg_top = 0xF20A1828, bg_bot = 0xF6050D16, hdr = 0xFF122844, accent = 0xFF38BDF8, hi = 0xFF00FF87, gif = 1, logo_id = 4   },
-wc        = { title = "\067\079\080\065\032\068\079\032\077\085\078\068\079\032\070\073\070\065",    title_en = "\070\073\070\065\032\087\079\082\076\068\032\067\085\080", title_es = "\067\079\080\065\032\077\085\078\068\073\065\076\032\070\073\070\065", bg_top = 0xF2240A14, bg_bot = 0xF614050B, hdr = 0xFF3B0D1E, accent = 0xFFD4AF37, hi = 0xFFFFE066, gif = 0, logo_id = 27 },
-cwc       = { title = "\077\085\078\068\073\065\076\032\068\069\032\067\076\085\066\069\083\032\070\073\070\065",title_en = "\070\073\070\065\032\067\076\085\066\032\087\079\082\076\068\032\067\085\080", title_es = "\077\085\078\068\073\065\076\032\068\069\032\067\076\085\066\069\083\032\070\073\070\065", bg_top = 0xF216130E, bg_bot = 0xF60B0906, hdr = 0xFF262015, accent = 0xFFD4AF37, hi = 0xFFFFE066, gif = 0, logo_id = 1 },
+wc        = { title = "\067\079\080\065\032\068\079\032\077\085\078\068\079\032\070\073\070\065",    title_fr = "\067\079\085\080\069\032\068\085\032\077\079\078\068\069\032\068\069\032\076\065\032\070\073\070\065", title_en = "\070\073\070\065\032\087\079\082\076\068\032\067\085\080", title_es = "\067\079\080\065\032\077\085\078\068\073\065\076\032\070\073\070\065", bg_top = 0xF2240A14, bg_bot = 0xF614050B, hdr = 0xFF3B0D1E, accent = 0xFFD4AF37, hi = 0xFFFFE066, gif = 0, logo_id = 27 },
+cwc       = { title = "\077\085\078\068\073\065\076\032\068\069\032\067\076\085\066\069\083\032\070\073\070\065",title_fr = "\067\079\085\080\069\032\068\085\032\077\079\078\068\069\032\068\069\083\032\067\076\085\066\083\032\068\069\032\076\065\032\070\073\070\065", title_en = "\070\073\070\065\032\067\076\085\066\032\087\079\082\076\068\032\067\085\080", title_es = "\077\085\078\068\073\065\076\032\068\069\032\067\076\085\066\069\083\032\070\073\070\065", bg_top = 0xF216130E, bg_bot = 0xF60B0906, hdr = 0xFF262015, accent = 0xFFD4AF37, hi = 0xFFFFE066, gif = 0, logo_id = 1 },
 euro      = { title = "\085\069\070\065\032\069\085\082\079",             bg_top = 0xF2081630, bg_bot = 0xF6040C1C, hdr = 0xFF0E2652, accent = 0xFF00A8FF, hi = 0xFFFFD166, gif = 1, logo_id = 33  },
 ca        = { title = "\067\079\078\077\069\066\079\076\032\067\079\080\065\032\065\077\195\137\082\073\067\065", bg_top = 0xF20B1933, bg_bot = 0xF6060E1E, hdr = 0xFF132A54, accent = 0xFFF7C600, hi = 0xFF00FF87, gif = 0, logo_id = 34  },
 epl       = { title = "\080\082\069\077\073\069\082\032\076\069\065\071\085\069",        bg_top = 0xF21F0A2B, bg_bot = 0xF6110518, hdr = 0xFF37003C, accent = 0xFF00FF87, hi = 0xFF00FF87, gif = 0, logo_id = 9   },
@@ -95,7 +95,7 @@ knvb      = { title = "\084\079\084\079\032\075\078\086\066\032\066\069\075\069\
 portugal  = { title = "\076\073\071\065\032\080\079\082\084\085\071\065\076\032\066\069\084\067\076\073\067", bg_top = 0xF20A1824, bg_bot = 0xF6050D14, hdr = 0xFF10283D, accent = 0xFFF7C600, hi = 0xFF00E676, gif = 0, logo_id = 14  },
 tacapt    = { title = "\084\065\195\135\065\032\068\069\032\080\079\082\084\085\071\065\076",      bg_top = 0xF21C0C10, bg_bot = 0xF6100609, hdr = 0xFF301219, accent = 0xFFD4AF37, hi = 0xFF00E676, gif = 0, logo_id = 20  },
 afc       = { title = "\065\070\067\032\067\072\065\077\080\073\079\078\083\032\076\069\065\071\085\069",  bg_top = 0xF20D1428, bg_bot = 0xF6070B16, hdr = 0xFF162244, accent = 0xFF00B4D8, hi = 0xFFFFD166, gif = 0, logo_id = 44  },
-def       = { title = "\067\065\077\080\069\079\078\065\084\079",            title_en = "\067\072\065\077\080\073\079\078\083\072\073\080", title_es = "\067\065\077\080\069\079\078\065\084\079", bg_top = 0xF20E1726, bg_bot = 0xF6080D16, hdr = 0xFF132038, accent = 0xFFF7C600, hi = 0xFF00E676, gif = 0, logo_id = 0 },
+def       = { title = "\067\065\077\080\069\079\078\065\084\079",            title_fr = "\067\072\065\077\080\073\079\078\078\065\084", title_en = "\067\072\065\077\080\073\079\078\083\072\073\080", title_es = "\067\065\077\080\069\079\078\065\084\079", bg_top = 0xF20E1726, bg_bot = 0xF6080D16, hdr = 0xFF132038, accent = 0xFFF7C600, hi = 0xFF00E676, gif = 0, logo_id = 0 },
 }
 local _x1f = {
 [201] = "\065\076\065\071\079\065\078\079",    [202] = "\065\077\065\090\079\078\069\078\083\069",  [203] = "\066\065\073\065\078\195\131\079",      [204] = "\066\082\065\083\073\076\073\069\078\083\069",
@@ -264,7 +264,7 @@ local function _x2c()
 if S.cfg_path == "" then return end
 local f = io.open(S.cfg_path, "\119")
 if not f then return end
-local lang_code = (S.lang == 1) and "\101\110" or ((S.lang == 2) and "\101\115" or "\112\116")
+local lang_code = S.lang == 3 and "\102\114" or (S.lang == 1) and "\101\110" or ((S.lang == 2) and "\101\115" or "\112\116")
 f:write(string.format("\108\097\110\103\061\037\115\010", lang_code))
 f:write(string.format("\116\104\101\109\101\061\037\115\010", S.theme_name or "\097\117\116\111"))
 f:write(string.format("\097\110\105\109\095\109\111\100\101\061\037\100\010", S.anim_mode or 0))
@@ -306,6 +306,9 @@ if k == "\108\097\110\103" or k == "\108\097\110\103\117\097\103\101" or k == "\
 local vl = v:lower()
 if vl == "\097\117\116\111" or vl == "\100\101\102\097\117\108\116" or vl == "\045\049" then
 S.lang_auto = true
+elseif vl == "\102\114" or vl == "\102\114\097" or vl == "\102\114\101" or vl == "\102\114\101\110\099\104" or vl == "\051" then
+S.lang = 3
+S.lang_auto = false
 elseif vl == "\101\110" or vl == "\101\110\103" or vl == "\101\110\103\108\105\115\104" or vl == "\049" then
 S.lang = 1
 S.lang_auto = false
@@ -656,6 +659,7 @@ return _x1e.def
 end
 local function _x35(th)
 if not th then return "" end
+if S.lang == 3 and th.title_fr then return th.title_fr end
 if S.lang == 1 and th.title_en then return th.title_en end
 if S.lang == 2 and th.title_es then return th.title_es end
 return th.title or ""
@@ -921,7 +925,7 @@ _x23("\078\111\109\101\115\032\101\120\116\114\097\115\032\114\101\115\111\108\1
 end
 end
 local function _x39(tid)
-return S.team_names[tid] or ("\084\105\109\101\032" .. tostring(tid))
+return S.team_names[tid] or ((S.lang == 3 and "\195\137\113\117\105\112\101\032" or S.lang == 1 and "\084\101\097\109\032" or S.lang == 2 and "\069\113\117\105\112\111\032" or "\084\105\109\101\032") .. tostring(tid))
 end
 local function _x3a()
 if not S.build or S.base == 0 then return nil end
@@ -1110,7 +1114,8 @@ local function _x3d(tid)
 local list = S.squads[tid]
 if not list or #list == 0 then
 local num = tostring(math.random(7, 11))
-if S.lang == 1 then return "\080\108\097\121\101\114\032\035" .. num
+if S.lang == 3 then return "\074\111\117\101\117\114\032\110\194\176\032" .. num
+elseif S.lang == 1 then return "\080\108\097\121\101\114\032\035" .. num
 elseif S.lang == 2 then return "\074\117\103\097\100\111\114\032\035" .. num
 else return "\074\111\103\097\100\111\114\032" .. num end
 end
@@ -1257,7 +1262,11 @@ local d = (p > 0) and (S.base_pos[tid] - p) or 0
 return p, d
 end
 local user_status
-if S.lang == 1 then
+if S.lang == 3 then
+user_status = string.format("\086\079\084\082\069\032\077\065\084\067\072\032\226\128\162\032\037\100\039", cur_min)
+if is_fulltime then user_status = "\086\079\084\082\069\032\077\065\084\067\072\032\226\128\162\032\070\073\078"
+elseif is_halftime then user_status = "\086\079\084\082\069\032\077\065\084\067\072\032\226\128\162\032\077\084" end
+elseif S.lang == 1 then
 user_status = string.format("\089\079\085\082\032\077\065\084\067\072\032\226\128\162\032\037\100\039", cur_min)
 if is_fulltime then user_status = "\089\079\085\082\032\077\065\084\067\072\032\226\128\162\032\070\084"
 elseif is_halftime then user_status = "\089\079\085\082\032\077\065\084\067\072\032\226\128\162\032\072\084" end
@@ -1333,7 +1342,11 @@ local h_scorers = table.concat(h_list, "\032\226\128\162\032")
 local a_scorers = table.concat(a_list, "\032\226\128\162\032")
 local is_goleada = (math.abs(hs - as) >= 3 and (hs + as) >= 3)
 local st_str
-if S.lang == 1 then
+if S.lang == 3 then
+st_str = is_goleada and string.format("\037\100\039\032\226\128\162\032\076\065\082\071\069\032\065\086\065\078\067\069", cur_min) or string.format("\037\100\039\032\069\078\032\068\073\082\069\067\084", cur_min)
+if is_fulltime then st_str = is_goleada and "\070\073\078\032\226\128\162\032\076\065\082\071\069\032\086\073\067\084\079\073\082\069" or "\084\069\082\077\073\078\195\137"
+elseif is_halftime then st_str = "\077\073\045\084\069\077\080\083" end
+elseif S.lang == 1 then
 st_str = is_goleada and string.format("\037\100\039\032\226\128\162\032\082\079\085\084", cur_min) or string.format("\037\100\039\032\076\073\086\069", cur_min)
 if is_fulltime then st_str = is_goleada and "\070\084\032\226\128\162\032\082\079\085\084" or "\070\085\076\076\032\084\073\077\069"
 elseif is_halftime then st_str = "\072\065\076\070\084\073\077\069" end
@@ -1363,7 +1376,7 @@ end
 for _, fm in ipairs(S.finished_matches or {}) do
 if panel_slot < 19 then
 panel_slot = panel_slot + 1
-local f_st = (S.lang == 1) and "\070\085\076\076\032\084\073\077\069" or ((S.lang == 2) and "\070\073\078\065\076" or "\069\078\067\069\082\082\065\068\079")
+local f_st = S.lang == 3 and "\084\069\082\077\073\078\195\137" or (S.lang == 1) and "\070\085\076\076\032\084\073\077\069" or ((S.lang == 2) and "\070\073\078\065\076" or "\069\078\067\069\082\082\065\068\079")
 local hp, hd = get_pd(fm.h)
 local ap, ad = get_pd(fm.a)
 S.dll.set_round_match(
@@ -1639,73 +1652,47 @@ _x22("\091\037\115\093\032\082\111\100\097\100\097\032\112\114\111\110\116\097\0
 label_tag, my_rid, my_dia, my_mes, #S.sim_matches, #S.timeline, S.sim_data or 0)
 end
 local function _x4e()
-local tid = S.current_tid > 0 and S.current_tid or 29
-S.current_rid = tid
-local th = _x34(tid, tid)
-if th == _x1e.def then
-if (S.home_id >= 1200 and S.home_id <= 2600) or S.home_id == 137 or S.home_id == 274 then
-th = _x1e.br_a
+if not S.build then
+_x23("\066\117\105\108\100\032\100\111\032\069\088\069\032\110\097\111\032\114\101\099\111\110\104\101\099\105\100\111\032\040\101\115\112\101\114\097\100\111\032\083\116\101\097\109\032\049\046\048\055\046\048\050\032\111\117\032\067\080\089\032\049\046\049\046\048\041")
 else
-th = _x1e.ucl
+local function read_u32_va(va)
+local b = _x28(va, 4)
+return b and _x25(b, 1) or nil
 end
-end
-_x36(th)
-local pool_br = { 1248, 137, 1255, 1247, 1246, 1254, 1249, 1250, 1252, 274, 1245, 2453, 1256, 1251, 1244, 1253 }
-local pool_eu = { 109, 108, 127, 101, 103, 102, 100, 120, 121, 119, 114, 125, 128, 112 }
-local use_br = (th == _x1e.br_a or th == _x1e.br_b or th == _x1e.br_c or th == _x1e.br_d or th == _x1e.paulistao or th == _x1e.cdb or th == _x1e.lib or th == _x1e.suda)
-local src_pool = use_br and pool_br or pool_eu
-local filtered = {}
-local used = {}
-if S.home_id > 0 then used[S.home_id] = true end
-if S.away_id > 0 then used[S.away_id] = true end
-for _, cid in ipairs(src_pool) do
-if not used[cid] and S.team_names[cid] then
-used[cid] = true
-filtered[#filtered + 1] = cid
-end
-end
-if #filtered < 12 then
-for cid, _ in pairs(S.team_names) do
-if not used[cid] and cid > 50 and cid < 5000 then
-used[cid] = true
-filtered[#filtered + 1] = cid
-if #filtered >= 16 then break end
-end
-end
-end
-for i = #filtered, 2, -1 do
-local j = math.random(1, i)
-filtered[i], filtered[j] = filtered[j], filtered[i]
-end
-S.is_league_table = true
-S.base_table = {}
-S.group_tables = {}
-S.team_rid = {}
-S.base_pos = {}
-local all_teams = {}
-if S.home_id > 0 then all_teams[#all_teams + 1] = S.home_id end
-if S.away_id > 0 then all_teams[#all_teams + 1] = S.away_id end
-for _, cid in ipairs(filtered) do all_teams[#all_teams + 1] = cid end
-for idx, cid in ipairs(all_teams) do
-local pts = math.max(3, 28 - idx)
-local w = math.floor(pts / 3)
-local gd = math.max(-6, 12 - idx)
-S.base_table[cid] = { pts = pts, vit = w, sg = gd, gp = w * 2 + 3 }
-end
-S.base_pos = _x3f(S.base_table)
-local n_pairs = math.min(5, math.floor(#filtered / 2))
-for i = 1, n_pairs do
-local h = filtered[(i - 1) * 2 + 1]
-local a = filtered[(i - 1) * 2 + 2]
-if h and a then
-S.sim_matches[#S.sim_matches + 1] = {
-eid = 9000 + i, h = h, a = a, hs = 0, as = 0,
-final_hs = 0, final_as = 0, no_draw = false,
+local d1 = read_u32_va(0x140aede84)
+local d2 = read_u32_va(0x140aed7b4)
+local is_cap = (d1 == 0x19115e4) or (d2 == 0x19115e4)
+local c_ev = S.build.nome == "\067\080\089" and read_u32_va(0x140b0bede)
+local relocated = c_ev and c_ev > _x0d.normal.events and c_ev < 0x20000000
+if relocated and d2 and d2 >= _x0d.normal.date and d2 < 0x20000000 and
+(not is_cap or c_ev ~= _x0d.cap.events) then
+local c_cnt = read_u32_va(0x140a9b362)
+local c_reg = read_u32_va(0x140a9b385)
+local c_rnd = read_u32_va(0x140caf67b)
+local c_tm  = read_u32_va(0x1408e17d0)
+local c_ntm = read_u32_va(0x140adefde)
+local c_mr  = read_u32_va(0x140add209)
+local c_mev = read_u32_va(0x140b0bec7)
+local u32_b = _x28(0x141332e53, 2)
+local is_u32_eid = (u32_b == "\139\011")
+if c_cnt and c_reg and c_rnd and c_ev and c_tm and c_ntm then
+local mregs = (c_mr and c_mr >= 300 and c_mr <= 4000) and c_mr or 2000
+local mev = (c_mev and c_mev >= 13000 and c_mev <= 200000) and c_mev or 131000
+S.L = {
+date = d2, count = c_cnt, regs = c_reg, rounds = c_rnd, events = c_ev,
+teams = c_tm, nteams = c_ntm, maxregs = mregs, maxteams = 8000,
+maxevents = mev, u32_eid = is_u32_eid
 }
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\102\108\050\054\099\097\112\115\032\100\105\110\097\109\105\099\111\058\032\100\097\116\101\061\048\120\037\120\032\101\118\061\048\120\037\120\032\114\101\103\115\061\037\100\032\109\097\120\101\118\061\037\100\032\117\051\050\061\037\115\041",
+S.build.nome, d2, c_ev, mregs, mev, tostring(is_u32_eid))
+else
+S.L = is_cap and _x0d.cap or _x0d.normal
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\037\115\041", S.build.nome, is_cap and "\099\097\112" or "\110\111\114\109\097\108")
 end
+else
+S.L = is_cap and _x0d.cap or _x0d.normal
+_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\037\115\041", S.build.nome, is_cap and "\099\097\112" or "\110\111\114\109\097\108")
 end
-if #S.sim_matches > 0 then
-_x4d("\065\077\073\083\084\079\083\079\095\068\069\077\079", S.current_rid, 1, 1)
 end
 end
 local function _x4f(no_draw)
@@ -1723,6 +1710,12 @@ end
 return hs, as
 end
 local function _x50(st)
+_x4e()
+S.schedule_missing = true
+S.is_league_table = false
+S.is_multi_group = false
+S.current_rid = 0
+S.base_pos, S.base_table, S.group_tables, S.team_rid = {}, {}, {}, {}
 S.sim_matches = {}
 S.earlier_matches = {}
 S.finished_matches = {}
@@ -1732,8 +1725,7 @@ if S.sim_hooked and S.sim_data then
 memory.write(S.sim_data, _x47(0))
 end
 if not st or not S.L then
-_x22("\091\083\067\065\078\093\032\115\116\032\105\110\100\105\115\112\111\110\105\118\101\108\032\040\115\116\061\037\115\041\032\045\062\032\097\116\105\118\097\110\100\111\032\114\111\100\097\100\097\032\115\105\109\117\108\097\100\097\032\112\097\114\097\032\065\109\105\115\116\111\115\111\047\069\120\105\098\105\099\097\111", tostring(st))
-_x4e()
+_x22("\091\083\067\065\078\093\032\115\116\032\105\110\100\105\115\112\111\110\105\118\101\108\032\040\115\116\061\037\115\041", tostring(st))
 return
 end
 _x38(st)
@@ -1746,9 +1738,8 @@ cur_dia = dbytes:byte(4)
 end
 _x22("\091\083\067\065\078\093\032\067\097\114\114\101\105\114\097\032\115\116\061\048\120\037\120\032\124\032\068\097\116\097\032\097\116\117\097\108\061\037\048\050\100\047\037\048\050\100\047\037\048\052\100\032\124\032\080\097\114\116\105\100\097\032\117\115\117\097\114\105\111\058\032\037\115\032\040\037\100\041\032\120\032\037\115\032\040\037\100\041\032\124\032\116\105\100\061\037\100",
 st, cur_dia, cur_mes, cur_ano, _x39(S.home_id), S.home_id, _x39(S.away_id), S.away_id, S.current_tid)
-if cur_ano == 0 and cur_mes == 0 and cur_dia == 0 then
-_x22("\091\083\067\065\078\093\032\083\101\109\032\099\097\114\114\101\105\114\097\032\097\116\105\118\097\032\110\097\032\082\065\077\032\040\100\097\116\097\032\048\048\047\048\048\047\048\048\048\048\041\032\045\062\032\097\116\105\118\097\110\100\111\032\114\111\100\097\100\097\032\115\105\109\117\108\097\100\097\032\112\097\114\097\032\065\109\105\115\116\111\115\111\047\069\120\105\098\105\099\097\111")
-_x4e()
+if cur_ano == 0 or cur_mes < 1 or cur_mes > 12 or cur_dia < 1 or cur_dia > 31 then
+_x22("\091\083\067\065\078\093\032\068\097\116\097\032\100\097\032\099\097\114\114\101\105\114\097\032\105\110\100\105\115\112\111\110\105\118\101\108")
 return
 end
 local ev_base = st + S.L.events
@@ -1761,20 +1752,22 @@ local use_u32_eid = (S.L and S.L.u32_eid) or false
 local all_ev = {}
 local read_any = false
 local chunk_n = 4096
-local empty_chunks = 0
+local matching_ids, matching_competition, matching_pair = 0, 0, 0
 local ei_off = 0
 while ei_off < max_ev do
 local take = math.min(chunk_n, max_ev - ei_off)
 local ch = _x28(ev_base + ei_off * _x0f, take * _x0f)
-if not ch then break end
+if not ch then
+_x22("\091\083\067\065\078\093\032\117\110\114\101\097\100\097\098\108\101\032\098\108\111\099\107\032\097\116\032\115\108\111\116\032\037\100\044\032\115\105\122\101\061\037\100", ei_off, take)
+break
+end
 read_any = true
-local valid_in_chunk = 0
 for k = 0, take - 1 do
 local ei = ei_off + k
 local off = k * _x0f + 1
 local id_chk = use_u32_eid and _x25(ch, off) or _x24(ch, off)
 if id_chk == ei then
-valid_in_chunk = valid_in_chunk + 1
+matching_ids = matching_ids + 1
 local pk = _x25(ch, off + 4)
 local rid = pk % 65536
 local jogada = (math.floor(pk / 1073741824) % 2) == 1
@@ -1784,7 +1777,13 @@ local dia = ch:byte(off + 11)
 local tod = ch:byte(off + 16)
 local h = _x2a(_x25(ch, off + 20))
 local a = _x2a(_x25(ch, off + 24))
-if h and a then
+if h and a and h ~= a and mes >= 1 and mes <= 12 and dia >= 1 and dia <= 31 then
+if rid == S.current_tid or rid % 1024 == S.current_tid then
+matching_competition = matching_competition + 1
+end
+if (h == S.home_id and a == S.away_id) or (h == S.away_id and a == S.home_id) then
+matching_pair = matching_pair + 1
+end
 local gh = ch:byte(off + 28) or 0
 local ga = ch:byte(off + 31) or 0
 all_ev[#all_ev + 1] = { rid = rid, h = h, a = a, jogada = jogada, mes = mes, dia = dia, gh = gh, ga = ga }
@@ -1792,10 +1791,8 @@ if not jogada then
 if h == S.home_id and a == S.away_id then
 if cur_mes > 0 and mes == cur_mes and dia == cur_dia then
 my_eid, my_rid, my_mes, my_dia, my_modo, my_tod = ei, rid, mes, dia, modo, tod
-elseif not fallback_rid then
-fallback_eid, fallback_rid, fallback_mes, fallback_dia, fallback_modo, fallback_tod = ei, rid, mes, dia, modo, tod
 end
-elseif (h == S.away_id and a == S.home_id) and not fallback_rid then
+elseif (h == S.away_id and a == S.home_id) and mes == cur_mes and dia == cur_dia and not fallback_rid then
 fallback_eid, fallback_rid, fallback_mes, fallback_dia, fallback_modo, fallback_tod = ei, rid, mes, dia, modo, tod
 end
 candidates[#candidates + 1] = { eid = ei, rid = rid, mes = mes, dia = dia, tod = tod, h = h, a = a, modo = modo }
@@ -1811,31 +1808,25 @@ end
 end
 end
 ei_off = ei_off + take
-if valid_in_chunk == 0 then
-empty_chunks = empty_chunks + 1
-if ei_off >= _x10 and empty_chunks >= 2 then break end
-else
-empty_chunks = 0
 end
-end
+_x22("\091\083\067\065\078\093\032\115\108\111\116\115\061\037\100\047\037\100\032\105\100\115\061\037\100\032\099\111\109\112\101\116\105\116\105\111\110\061\037\100\032\112\097\105\114\061\037\100", ei_off, max_ev,
+matching_ids, matching_competition, matching_pair)
 if not read_any then
-_x22("\091\083\067\065\078\093\032\069\082\082\079\058\032\078\097\111\032\102\111\105\032\112\111\115\115\105\118\101\108\032\108\101\114\032\097\032\116\097\098\101\108\097\032\101\118\101\110\116\115\032\101\109\032\048\120\037\120\032\045\062\032\102\097\108\108\098\097\099\107\032\097\109\105\115\116\111\115\111", ev_base)
-_x4e()
+_x22("\091\083\067\065\078\093\032\069\082\082\079\058\032\078\097\111\032\102\111\105\032\112\111\115\115\105\118\101\108\032\108\101\114\032\097\032\116\097\098\101\108\097\032\101\118\101\110\116\115\032\101\109\032\048\120\037\120", ev_base)
 return
 end
-if not my_rid and fallback_rid then
+if not my_rid and fallback_rid and fallback_mes == cur_mes and fallback_dia == cur_dia then
 my_eid, my_rid, my_mes, my_dia, my_modo, my_tod = fallback_eid, fallback_rid, fallback_mes, fallback_dia, fallback_modo, fallback_tod
 end
 local clean_tid = (S.current_tid and S.current_tid > 0 and S.current_tid < 65535) and S.current_tid or 0
+_x22("\091\083\067\065\078\093\032\101\118\101\110\116\115\061\037\100\032\118\097\108\105\100\061\037\100\032\109\097\120\061\037\100\032\117\051\050\061\037\115\032\101\105\100\061\037\115\032\114\105\100\061\037\115\032\116\105\100\061\037\100",
+ei_off, #all_ev, max_ev, tostring(use_u32_eid), tostring(my_eid), tostring(my_rid), clean_tid)
 if not my_rid then
-if cur_mes > 0 and cur_dia > 0 and clean_tid > 0 then
-my_eid, my_rid, my_mes, my_dia, my_modo, my_tod = -1, clean_tid, cur_mes, cur_dia, 2, 0
-else
-_x22("\091\083\067\065\078\093\032\080\097\114\116\105\100\097\032\097\116\117\097\108\032\040\037\100\032\120\032\037\100\041\032\102\111\114\097\032\100\111\032\099\097\108\101\110\100\097\114\105\111\032\100\097\032\099\097\114\114\101\105\114\097\032\045\062\032\097\116\105\118\097\110\100\111\032\114\111\100\097\100\097\032\115\105\109\117\108\097\100\097\032\112\097\114\097\032\065\109\105\115\116\111\115\111", S.home_id, S.away_id)
-_x4e()
+_x22("\091\083\067\065\078\093\032\080\097\114\116\105\100\097\032\097\117\115\101\110\116\101\032\100\111\032\099\097\108\101\110\100\097\114\105\111\046\032\083\105\110\099\114\111\110\105\122\097\099\097\111\032\115\117\115\112\101\110\115\097\046")
 return
 end
-end
+S.schedule_missing = false
+_x49()
 S.current_rid = my_rid
 local th = _x34(clean_tid, my_rid)
 _x36(th)
@@ -1977,6 +1968,13 @@ return
 end
 _x4d("\083\067\065\078", my_rid, my_dia, my_mes)
 end
+local function startup_log(stage)
+if S.debug_log then
+_x22("\091\073\078\073\084\093\032\118\049\046\054\032\037\115", stage)
+else
+log(_x20 .. "\032\091\073\078\073\084\093\032\118\049\046\054\032" .. stage)
+end
+end
 local function _x51()
 if S.dll then return true end
 local dir = S.sider_dir .. "\109\111\100\117\108\101\115\092\076\105\118\101\082\111\117\110\100\071\111\097\108\115"
@@ -1989,6 +1987,7 @@ local function fn(name, ct)
 local p = ffi.C._x05(h, name)
 return p ~= nil and ffi.cast(ct, p) or nil
 end
+startup_log("\108\105\098\114\097\114\121\032\108\111\097\100\101\100")
 local unlock = fn("\095\108\114\103\095\048\048", "\105\110\116\032\040\042\041\040\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\044\032\099\111\110\115\116\032\099\104\097\114\032\042\041")
 local c_hi = 0x1A549EE8 + 0x3AE0B7DA
 local c_lo = 0x21115320 + 0x33515322
@@ -1996,6 +1995,7 @@ if not unlock or unlock(c_hi, c_lo, S.sider_dir) ~= 1 then
 _x23("\070\097\108\104\097\032\110\097\032\118\101\114\105\102\105\099\097\099\097\111\032\100\101\032\105\110\116\101\103\114\105\100\097\100\101\032\110\097\116\105\118\097\032\100\101\032\076\105\118\101\082\111\117\110\100\071\111\097\108\115\046\100\108\108")
 return false
 end
+startup_log("\105\110\116\101\103\114\105\116\121\032\118\101\114\105\102\105\101\100")
 local install = fn("\095\108\114\103\095\048\049", "\105\110\116\032\040\042\041\040\099\111\110\115\116\032\099\104\097\114\032\042\041")
 local set_theme = fn("\095\108\114\103\095\048\050", "\118\111\105\100\032\040\042\041\040\099\111\110\115\116\032\099\104\097\114\032\042\044\032\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\044\032\117\105\110\116\051\050\095\116\041")
 local set_comp_assets = fn("\095\108\114\103\095\048\051", "\118\111\105\100\032\040\042\041\040\099\111\110\115\116\032\099\104\097\114\032\042\044\032\105\110\116\041")
@@ -2042,8 +2042,8 @@ S.lang_auto = false
 if set_lang then set_lang(S.lang) end
 _x2c()
 _x23("\073\100\105\111\109\097\032\100\111\032\106\111\103\111\032\097\117\116\111\045\100\101\116\101\099\116\097\100\111\032\110\097\032\105\110\105\099\105\097\108\105\122\097\099\097\111\058\032\037\115\032\040\115\097\108\118\111\032\110\111\032\099\111\110\102\105\103\046\105\110\105\041",
-S.lang == 1 and "\069\078" or (S.lang == 2 and "\069\083" or "\080\084\045\066\082"))
-elseif det >= 0 and det <= 2 then
+S.lang == 3 and "\070\082" or S.lang == 1 and "\069\078" or (S.lang == 2 and "\069\083" or "\080\084\045\066\082"))
+elseif det >= 0 and det <= 3 then
 S.lang = det
 if set_lang then set_lang(S.lang) end
 end
@@ -2061,7 +2061,7 @@ if S.dll.set_lang then S.dll.set_lang(S.lang) end
 _x36(S.current_theme)
 _x2c()
 _x23("\073\100\105\111\109\097\032\100\111\032\106\111\103\111\032\097\117\116\111\045\100\101\116\101\099\116\097\100\111\032\100\097\032\101\110\103\105\110\101\058\032\037\115\032\040\115\097\108\118\111\032\110\111\032\099\111\110\102\105\103\046\105\110\105\041",
-S.lang == 1 and "\069\078" or (S.lang == 2 and "\069\083" or "\080\084\045\066\082"))
+S.lang == 3 and "\070\082" or S.lang == 1 and "\069\078" or (S.lang == 2 and "\069\083" or "\080\084\045\066\082"))
 end
 end
 function m.set_teams(ctx, home, away)
@@ -2070,6 +2070,7 @@ S.away_id = away or ctx.away_team or 0
 S.current_tid = ctx.tournament_id or 0
 S.in_match = true
 S.match_init_done = false
+S.schedule_missing = false
 S.last_minute = -1
 S.last_user_hs = 0
 S.last_user_as = 0
@@ -2092,21 +2093,24 @@ _x36(_x34(S.current_tid, S.current_rid))
 end
 if not S.match_init_done and S.home_id > 0 and S.away_id > 0 then
 local st = _x3a()
-S.match_init_done = true
 _x50(st)
+S.match_init_done = not S.schedule_missing
 end
 end
 local function _x56(mode, cur_min)
 if mode == 1 then
-if S.lang == 1 then return string.format("\076\073\086\069\032\082\079\085\078\068\032\077\065\084\067\072\069\083\032\226\128\162\032\037\100\039", cur_min)
+if S.lang == 3 then return string.format("\076\065\032\074\079\085\082\078\195\137\069\032\069\078\032\068\073\082\069\067\084\032\226\128\162\032\037\100\039", cur_min)
+elseif S.lang == 1 then return string.format("\076\073\086\069\032\082\079\085\078\068\032\077\065\084\067\072\069\083\032\226\128\162\032\037\100\039", cur_min)
 elseif S.lang == 2 then return string.format("\080\065\082\084\073\068\079\083\032\068\069\032\076\065\032\074\079\082\078\065\068\065\032\069\078\032\086\073\086\079\032\226\128\162\032\037\100\039", cur_min)
 else return string.format("\074\079\071\079\083\032\068\065\032\082\079\068\065\068\065\032\065\079\032\086\073\086\079\032\226\128\162\032\037\100\039", cur_min) end
 elseif mode == 3 then
-if S.lang == 1 then return "\082\079\085\078\068\032\077\065\084\067\072\069\083\032\226\128\162\032\072\065\076\070\084\073\077\069\032\040\052\053\039\041"
+if S.lang == 3 then return "\077\065\084\067\072\083\032\068\069\032\076\065\032\074\079\085\082\078\195\137\069\032\226\128\162\032\077\073\045\084\069\077\080\083\032\040\052\053\039\041"
+elseif S.lang == 1 then return "\082\079\085\078\068\032\077\065\084\067\072\069\083\032\226\128\162\032\072\065\076\070\084\073\077\069\032\040\052\053\039\041"
 elseif S.lang == 2 then return "\080\065\082\084\073\068\079\083\032\068\069\032\076\065\032\074\079\082\078\065\068\065\032\226\128\162\032\068\069\083\067\065\078\083\079\032\040\052\053\039\041"
 else return "\074\079\071\079\083\032\068\065\032\082\079\068\065\068\065\032\226\128\162\032\073\078\084\069\082\086\065\076\079\032\040\052\053\039\041" end
 elseif mode == 5 then
-if S.lang == 1 then return "\070\073\078\065\076\032\082\079\085\078\068\032\082\069\083\085\076\084\083\032\226\128\162\032\070\085\076\076\032\084\073\077\069"
+if S.lang == 3 then return "\082\195\137\083\085\076\084\065\084\083\032\068\069\032\076\065\032\074\079\085\082\078\195\137\069\032\226\128\162\032\070\073\078\032\068\069\083\032\077\065\084\067\072\083"
+elseif S.lang == 1 then return "\070\073\078\065\076\032\082\079\085\078\068\032\082\069\083\085\076\084\083\032\226\128\162\032\070\085\076\076\032\084\073\077\069"
 elseif S.lang == 2 then return "\082\069\083\085\076\084\065\068\079\083\032\070\073\078\065\076\069\083\032\068\069\032\076\065\032\074\079\082\078\065\068\065\032\226\128\162\032\070\073\078\065\076"
 else return "\082\069\083\085\076\084\065\068\079\083\032\070\073\078\065\073\083\032\068\065\032\082\079\068\065\068\065\032\226\128\162\032\070\073\077\032\068\069\032\074\079\071\079" end
 end
@@ -2179,6 +2183,7 @@ local c3 = filename:lower():match("\100\116\050\048\095\040\091\097\045\122\093\
 if c3 then
 local det_lg = nil
 if c3 == "\098\114\097" or c3 == "\112\111\114" then det_lg = 0
+elseif c3 == "\102\114\097" or c3 == "\102\114\101" then det_lg = 3
 elseif c3 == "\101\110\103" or c3 == "\117\115\101" then det_lg = 1
 elseif c3 == "\115\112\097" or c3 == "\109\101\120" or c3 == "\097\103\115" or c3 == "\099\104\108" then det_lg = 2 end
 if det_lg ~= nil then
@@ -2186,7 +2191,7 @@ S.lang = det_lg
 S.lang_auto = false
 if S.dll and S.dll.set_lang then S.dll.set_lang(S.lang) end
 _x2c()
-_x23("\073\100\105\111\109\097\032\100\111\032\106\111\103\111\032\097\117\116\111\045\100\101\116\101\099\116\097\100\111\032\118\105\097\032\100\116\050\048\095\037\115\095\120\054\052\046\099\112\107\058\032\037\115", c3, S.lang == 1 and "\069\078" or (S.lang == 2 and "\069\083" or "\080\084\045\066\082"))
+_x23("\073\100\105\111\109\097\032\100\111\032\106\111\103\111\032\097\117\116\111\045\100\101\116\101\099\116\097\100\111\032\118\105\097\032\100\116\050\048\095\037\115\095\120\054\052\046\099\112\107\058\032\037\115", c3, S.lang == 3 and "\070\082" or S.lang == 1 and "\069\078" or (S.lang == 2 and "\069\083" or "\080\084\045\066\082"))
 end
 end
 end
@@ -2201,7 +2206,7 @@ if not S.dll or not S.dll.get_overlay then return "" end
 local ptr = S.dll.get_overlay(
 S.dll_installed and 1 or 0,
 #S.sim_matches,
-S.is_league_table and 1 or 0,
+S.schedule_missing and -1 or (S.is_league_table and 1 or 0),
 S.is_multi_group and 1 or 0,
 S.corner,
 S.off_x, S.off_y,
@@ -2261,7 +2266,7 @@ _x53()
 elseif vkey == 0x32 then
 _x54()
 elseif vkey == 0x33 then
-S.lang = (S.lang + 1) % 3
+S.lang = (S.lang + 1) % 4
 S.lang_auto = false
 if S.dll and S.dll.set_lang then S.dll.set_lang(S.lang) end
 _x36(S.current_theme)
@@ -2382,10 +2387,16 @@ return (st == 2 or st == 3)
 end
 local function _x5a(ctx)
 S.frames = S.frames + 1
+if S.frames == 1 then
+startup_log("\102\105\114\115\116\032\102\114\097\109\101\044\032\108\111\097\100\105\110\103\032\072\085\068")
+local loaded = _x51()
+startup_log(loaded and "\072\085\068\032\114\101\097\100\121" or "\072\085\068\032\108\111\097\100\032\102\097\105\108\101\100")
+end
 if S.lang_auto and (S.frames % 60) == 0 then
 _x52()
 end
 if S.dll and not S.dll_installed and S.frames >= 180 and (S.frames % 60) == 0 and S.dll_install_tries < 30 then
+if S.dll_install_tries == 0 then startup_log("\099\111\110\110\101\099\116\105\110\103\032\114\101\110\100\101\114\101\114") end
 S.dll_install_tries = S.dll_install_tries + 1
 if S.dll.install(S.dll.dir) == 1 then
 S.dll_installed = true
@@ -2411,7 +2422,7 @@ _x44(0, "", 0)
 end
 local f3 = (bit.band(ffi.C._x06(0x72), 0x8000) ~= 0)
 if f3 and not S.f6_was_down and S.dll_installed then
-S.lang = (S.lang + 1) % 3
+S.lang = (S.lang + 1) % 4
 S.lang_auto = false
 if S.dll and S.dll.set_lang then S.dll.set_lang(S.lang) end
 _x36(S.current_theme)
@@ -2486,6 +2497,7 @@ if not st_match or not st_match.period or st_match.period < 1 then return end
 S.in_match = true
 if not S.match_init_done and (st_match.clock_minutes or 0) >= 0 then
 S.match_init_done = true
+if S.schedule_missing then _x22("\091\083\067\065\078\093\032\107\105\099\107\111\102\102\032\114\101\116\114\121") end
 local st = _x3a()
 _x50(st)
 end
@@ -2528,9 +2540,9 @@ end
 end
 local disp_scorer = g.scorer
 if p_goals >= 3 then
-disp_scorer = g.scorer .. "\032\040\072\065\084\045\084\082\073\067\075\033\041"
+disp_scorer = g.scorer .. (S.lang == 3 and "\032\040\084\082\073\080\076\195\137\032\033\041" or "\032\040\072\065\084\045\084\082\073\067\075\033\041")
 elseif p_goals == 2 then
-local b_tag = (S.lang == 1) and "\032\040\066\082\065\067\069\041" or ((S.lang == 2) and "\032\040\068\079\066\076\069\084\069\041" or "\032\040\050\032\071\079\076\083\041")
+local b_tag = S.lang == 3 and "\032\040\068\079\085\066\076\195\137\041" or (S.lang == 1) and "\032\040\066\082\065\067\069\041" or ((S.lang == 2) and "\032\040\068\079\066\076\069\084\069\041" or "\032\040\050\032\071\079\076\083\041")
 disp_scorer = g.scorer .. b_tag
 end
 _x22("\091\071\079\076\095\078\065\095\082\079\068\065\068\065\093\032\037\100\039\032\124\032\037\115\032\040\037\100\194\186\032\037\043\100\041\032\037\100\032\120\032\037\100\032\037\115\032\040\037\100\194\186\032\037\043\100\041\032\124\032\071\111\108\032\100\101\058\032\037\115\032\040\110\111\116\105\102\105\099\097\100\111\032\110\111\032\111\118\101\114\108\097\121\041",
@@ -2551,6 +2563,7 @@ _x58()
 _x22("\091\067\079\078\084\069\088\084\095\082\069\083\069\084\093\032\070\105\109\032\100\101\032\099\111\110\116\101\120\116\111\032\100\097\032\112\097\114\116\105\100\097")
 S.in_match = false
 S.match_init_done = false
+S.schedule_missing = false
 S.last_minute = -1
 S.last_user_hs = 0
 S.last_user_as = 0
@@ -2567,14 +2580,16 @@ function m.init(ctx)
 S.sider_dir = ctx.sider_dir or ""
 S.debug_log_path = S.sider_dir .. "\109\111\100\117\108\101\115\092\076\105\118\101\082\111\117\110\100\071\111\097\108\115\092\108\105\118\101\095\100\101\098\117\103\046\108\111\103"
 S.cfg_path = S.sider_dir .. "\109\111\100\117\108\101\115\092\076\105\118\101\082\111\117\110\100\071\111\097\108\115\092\099\111\110\102\105\103\046\105\110\105"
+log(_x20 .. "\032\091\073\078\073\084\093\032\118\049\046\054\032\115\116\097\114\116")
 _x2d()
 if S.debug_log then
 local lf = io.open(S.debug_log_path, "\119")
 if lf then
-lf:write(string.format("\061\061\061\032\076\105\118\101\082\111\117\110\100\071\111\097\108\115\032\118\049\046\053\032\076\105\118\101\032\068\101\098\117\103\032\105\110\105\099\105\097\100\111\032\101\109\032\037\115\032\061\061\061\010", os.date("\037\089\045\037\109\045\037\100\032\037\072\058\037\077\058\037\083")))
+lf:write(string.format("\061\061\061\032\076\105\118\101\082\111\117\110\100\071\111\097\108\115\032\118\049\046\054\032\076\105\118\101\032\068\101\098\117\103\032\105\110\105\099\105\097\100\111\032\101\109\032\037\115\032\061\061\061\010", os.date("\037\089\045\037\109\045\037\100\032\037\072\058\037\077\058\037\083")))
 lf:close()
 end
 end
+startup_log("\099\111\110\102\105\103\117\114\097\116\105\111\110\032\108\111\097\100\101\100")
 _x2f()
 _x30(S.theme_name)
 load_scoreboard_broadcaster_map()
@@ -2586,49 +2601,7 @@ S.build = b
 break
 end
 end
-if not S.build then
-_x23("\066\117\105\108\100\032\100\111\032\069\088\069\032\110\097\111\032\114\101\099\111\110\104\101\099\105\100\111\032\040\101\115\112\101\114\097\100\111\032\083\116\101\097\109\032\049\046\048\055\046\048\050\032\111\117\032\067\080\089\032\049\046\049\046\048\041")
-else
-local function read_u32_va(va)
-local b = _x28(va, 4)
-return b and _x25(b, 1) or nil
-end
-local d1 = read_u32_va(0x140aede84)
-local d2 = read_u32_va(0x140aed7b4)
-local is_cap = (d1 == 0x19115e4) or (d2 == 0x19115e4)
-if is_cap then
-S.L = _x0d.cap
-_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\099\097\112\041", S.build.nome)
-elseif S.build.nome == "\067\080\089" and d2 and d2 > 0x1642a1c and d2 < 0x20000000 then
-local c_cnt = read_u32_va(0x140a9b362)
-local c_reg = read_u32_va(0x140a9b385)
-local c_rnd = read_u32_va(0x140caf67b)
-local c_ev  = read_u32_va(0x140b0bede)
-local c_tm  = read_u32_va(0x1408e17d0)
-local c_ntm = read_u32_va(0x140adefde)
-local c_mr  = read_u32_va(0x140add209)
-local c_mev = read_u32_va(0x140b0bec7)
-local u32_b = _x28(0x141332e53, 2)
-local is_u32_eid = (u32_b == "\139\011")
-if c_cnt and c_reg and c_rnd and c_ev and c_tm and c_ntm and c_ev > 0xe9ff08 and c_ev < 0x20000000 then
-local mregs = (c_mr and c_mr >= 300 and c_mr <= 4000) and c_mr or 2000
-local mev = (c_mev and c_mev >= 13000 and c_mev <= 200000) and c_mev or 131000
-S.L = {
-date = d2, count = c_cnt, regs = c_reg, rounds = c_rnd, events = c_ev,
-teams = c_tm, nteams = c_ntm, maxregs = mregs, maxteams = 8000,
-maxevents = mev, u32_eid = is_u32_eid
-}
-_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\102\108\050\054\099\097\112\115\032\100\105\110\097\109\105\099\111\058\032\100\097\116\101\061\048\120\037\120\032\101\118\061\048\120\037\120\032\114\101\103\115\061\037\100\032\109\097\120\101\118\061\037\100\032\117\051\050\061\037\115\041",
-S.build.nome, d2, c_ev, mregs, mev, tostring(is_u32_eid))
-else
-S.L = _x0d.normal
-_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\110\111\114\109\097\108\041", S.build.nome)
-end
-else
-S.L = _x0d.normal
-_x23("\066\117\105\108\100\032\037\115\032\100\101\116\101\099\116\097\100\111\032\040\108\097\121\111\117\116\032\110\111\114\109\097\108\041", S.build.nome)
-end
-end
+startup_log("\103\097\109\101\032\100\101\116\101\099\116\101\100\044\032\114\101\097\100\105\110\103\032\116\101\097\109\115")
 math.randomseed(os.time())
 _x37()
 local wav_candidates = {
@@ -2643,8 +2616,6 @@ S.sound_path = wp
 break
 end
 end
-_x51()
-_x49()
 ctx.register("\115\101\116\095\116\101\097\109\115", m.set_teams)
 ctx.register("\097\102\116\101\114\095\115\101\116\095\099\111\110\100\105\116\105\111\110\115", m.after_set_conditions)
 ctx.register("\108\105\118\101\099\112\107\095\109\097\107\101\095\107\101\121", m.make_key)
@@ -2654,5 +2625,6 @@ ctx.register("\111\118\101\114\108\097\121\095\111\110", m.overlay_on)
 ctx.register("\107\101\121\095\100\111\119\110", m.key_down)
 ctx.register("\103\097\109\101\112\097\100\095\105\110\112\117\116", m.gamepad_input)
 ctx.register("\100\105\115\112\108\097\121\095\102\114\097\109\101", _x5a)
+startup_log("\099\097\108\108\098\097\099\107\115\032\114\101\103\105\115\116\101\114\101\100")
 end
 return m

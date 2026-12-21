@@ -1,10 +1,10 @@
 <div align="center">
 
-# ⚽ LiveRoundGoals v1.5
+# ⚽ LiveRoundGoals v1.6
 
 **Notificaciones de Gol en la Jornada estilo TV con 7 Presets Broadcast, Transición 3D del Balón, Temas Personalizables y Resultados en Tiempo Real para eFootball PES 2021 (Sider)**
 
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-1.5-00e676?style=for-the-badge)](https://github.com/uWaazy/LiveRoundGoals-Mod/releases)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-1.6-00e676?style=for-the-badge)](https://github.com/uWaazy/LiveRoundGoals-Mod/releases)
 [![PES 2021](https://img.shields.io/badge/eFootball-PES%202021%20%2F%20FL-132544?style=for-the-badge)](#compatibilidad)
 [![Sider](https://img.shields.io/badge/Sider-LuaJIT%20%2B%20D3D11-f7c600?style=for-the-badge)](#instalación)
 [![Temas](https://img.shields.io/badge/Temas%20y%20Fuentes-Gu%C3%ADa-ff9f1c?style=for-the-badge)](THEMES_GUIDE.md)
@@ -13,7 +13,7 @@
 
 <br/>
 
-<img src="../Previews/preview_3d_transition.gif" alt="LiveRoundGoals v1.5 — Vista Previa Transición 3D del Balón" width="82%"/>
+<img src="../Previews/preview_3d_transition.gif" alt="LiveRoundGoals v1.6 — Vista Previa Transición 3D del Balón" width="82%"/>
 
 </div>
 
@@ -70,7 +70,7 @@
 
 > ⚠️ **Aviso de Compatibilidad de Parches:** Este mod fue **creado y desarrollado sobre BMPES**, y recibió **algunas correcciones para SP Football Life 2027 (FL27)** *(puede funcionar o no según tu instalación)*. Sobre **otros parches**, no garantizamos que funcione correctamente.
 
-1. Descarga **`LiveRoundGoals_v1.5.zip`** desde la pestaña [Releases](https://github.com/uWaazy/LiveRoundGoals-Mod/releases) (o copia la carpeta `modules` de este paquete).
+1. Descarga **`LiveRoundGoals_v1.6.zip`** desde la pestaña [Releases](https://github.com/uWaazy/LiveRoundGoals-Mod/releases/tag/v1.6) (o copia la carpeta `modules` de este paquete).
 2. Extrae/copia la carpeta **`modules`** dentro de tu carpeta principal de PES 2021 / Sider (donde está `sider.ini`).
 3. Abre **`sider.ini`** con el Bloc de notas y verifica que estas opciones estén activadas:
    ```ini
@@ -82,6 +82,8 @@
    lua.module = "LiveRoundGoals.lua"
    ```
 5. Guarda `sider.ini` e inicia el juego normalmente desde **Sider**.
+
+Traducción al francés revisada por [ITRecords38](https://github.com/ITRecords38). Selecciona francés con F3 o usa lang=fr en config.ini. Si el calendario no está disponible, el mod vuelve a intentarlo al comenzar el partido y omite los encuentros sin confirmar. Para informar de un problema, usa debug_log=1, reinicia el juego y comparte las líneas de layout y [SCAN] de modules/LiveRoundGoals/live_debug.log tras eliminar las rutas personales.
 
 ---
 
@@ -100,7 +102,7 @@
 | :--- | :--- |
 | **`F4`** | Cambiar Estilo / Preset Broadcast + **Vista Previa Instantánea** (`auto` / 7 presets TV / temas custom) |
 | **`F5`** | Alternar Filtro de Jornada *(Mismo Día/Hora [Defecto] / Jornada Completa)* |
-| **`F3`** | Cambiar Idioma (`PT-BR` / `EN` / `ES`) |
+| **`F3`** | Cambiar Idioma (`PT-BR` / `EN` / `ES` / `FR`) |
 | **`F9`** | Repetir Tarjeta de Prueba del Preset Actual |
 | **`DEL`** / **`SELECT + L3`** | Ocultar / Mostrar Overlay en Partido o Menús |
 | **`End`** | Cambiar Transición 3D en Tarjeta Estándar *(Balón 3D Globo / Rebote / Deslize / Zoom / Fade)* |
@@ -109,7 +111,7 @@
 | Tecla *(con el panel de Sider abierto)* | Acción |
 | :--- | :--- |
 | **`[1]`** / **`[2]`** | Cambiar Tema / Alternar Filtro de Jornada |
-| **`[3]`** | Cambiar Idioma (`PT-BR` / `EN` / `ES`) |
+| **`[3]`** | Cambiar Idioma (`PT-BR` / `EN` / `ES` / `FR`) |
 | **`[4]` / `[5]`** | Bajar / Subir Volumen del Sonido de Gol (`-10%` / `+10%`) |
 | **`[6]`** | Cambiar Filtro de Grupos *(Solo Mi Grupo [Defecto] / Overlay + Menú / Toda la Jornada)* |
 | **`[7]`** | Cambiar Esquina de Pantalla |

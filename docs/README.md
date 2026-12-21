@@ -1,10 +1,10 @@
 <div align="center">
 
-# ⚽ LiveRoundGoals v1.5
+# ⚽ LiveRoundGoals v1.6
 
 **Real-Time Broadcast Goal Notifications with 7 Built-In TV Presets, 3D Ball Transition, Custom Themes & Live Round Results for eFootball PES 2021 (Sider)**
 
-[![Version](https://img.shields.io/badge/version-1.5-00e676?style=for-the-badge)](https://github.com/uWaazy/LiveRoundGoals-Mod/releases)
+[![Version](https://img.shields.io/badge/version-1.6-00e676?style=for-the-badge)](https://github.com/uWaazy/LiveRoundGoals-Mod/releases)
 [![PES 2021](https://img.shields.io/badge/eFootball-PES%202021%20%2F%20FL-132544?style=for-the-badge)](#compatibility)
 [![Sider](https://img.shields.io/badge/Sider-LuaJIT%20%2B%20D3D11-f7c600?style=for-the-badge)](#installation)
 [![Themes](https://img.shields.io/badge/Themes%20%26%20Fonts-Guide-ff9f1c?style=for-the-badge)](THEMES_GUIDE.md)
@@ -13,7 +13,7 @@
 
 <br/>
 
-<img src="../Previews/preview_3d_transition.gif" alt="LiveRoundGoals v1.5 — 3D Ball Transition Preview" width="82%"/>
+<img src="../Previews/preview_3d_transition.gif" alt="LiveRoundGoals v1.6 — 3D Ball Transition Preview" width="82%"/>
 
 </div>
 
@@ -71,7 +71,7 @@
 
 > ⚠️ **Patch Compatibility Notice:** This mod was **built and developed on top of BMPES**, and received **some fixes for SP Football Life 2027 (FL27)** *(may or may not work depending on your build/setup)*. Compatibility with **other patches** is not guaranteed.
 
-1. Download the latest **`LiveRoundGoals_v1.5.zip`** from the [Releases](https://github.com/uWaazy/LiveRoundGoals-Mod/releases) tab (or copy the `modules` folder from this package).
+1. Download **`LiveRoundGoals_v1.6.zip`** from the [Releases](https://github.com/uWaazy/LiveRoundGoals-Mod/releases/tag/v1.6) tab (or copy the `modules` folder from this package).
 2. Extract/copy the **`modules`** folder into your main PES 2021 / Sider directory (where `sider.ini` is located).
 3. Open **`sider.ini`** in Notepad and ensure these options are enabled:
    ```ini
@@ -83,6 +83,8 @@
    lua.module = "LiveRoundGoals.lua"
    ```
 5. Save `sider.ini` and launch the game through **Sider**.
+
+French localization reviewed by [ITRecords38](https://github.com/ITRecords38). Select French with F3 or set lang=fr in config.ini. If the schedule is unavailable, the mod retries at kickoff and skips unverified fixtures. To report a problem, set debug_log=1, restart the game and share the [SCAN] and layout lines from modules/LiveRoundGoals/live_debug.log after removing personal paths.
 
 ---
 
@@ -101,7 +103,7 @@
 | :--- | :--- |
 | **`F4`** | Cycle Style / Broadcast Preset + **Instant Live Preview** (`auto` / 7 TV presets / custom themes) |
 | **`F5`** | Toggle Round Filter *(Same Day & Time [Default] / Full Round)* |
-| **`F3`** | Switch Language (`PT-BR` / `EN` / `ES`) |
+| **`F3`** | Switch Language (`PT-BR` / `EN` / `ES` / `FR`) |
 | **`F9`** | Replay Current Preset Test Card |
 | **`DEL`** / **`SELECT + L3`** | Hide / Dismiss Overlay in Match or Menus |
 | **`End`** | Cycle 3D Transition Style on Default Card *(3D Ball Globo / Bounce / Slide / Zoom / Fade)* |
@@ -110,7 +112,7 @@
 | Input *(in Sider menu)* | Action |
 | :--- | :--- |
 | **`[1]`** / **`[2]`** | Cycle Custom Theme / Toggle Round Filter |
-| **`[3]`** | Switch Language (`PT-BR` / `EN` / `ES`) |
+| **`[3]`** | Switch Language (`PT-BR` / `EN` / `ES` / `FR`) |
 | **`[4]` / `[5]`** | Decrease / Increase Goal Alert Sound Volume (`-10%` / `+10%`) |
 | **`[6]`** | Toggle Group Filter *(My Group Only [Default] / My Group + Menu / Full Round)* |
 | **`[7]`** | Cycle Screen Corner |
